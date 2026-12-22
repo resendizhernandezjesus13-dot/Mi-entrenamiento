@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rendimiento &amp; Hábitos — Jesús</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            base: '#09090b',
+            surface: '#111114',
+            elevated: '#16161a',
+            border: '#27272a',
+            futbol: '#22c55e',
+            fuerza: '#3b82f6',
+            habitos: '#f59e0b',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .hairline {
+      border: 1px solid #27272a;
+    }
+    .hairline-b {
+      border-bottom: 1px solid #27272a;
+    }
+    .hairline-t {
+      border-top: 1px solid #27272a;
+    }
+    .hairline-r {
+      border-right: 1px solid #27272a;
+    }
+    .hairline-l {
+      border-left: 1px solid #27272a;
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Custom checkboxes */
+    .chk-input:checked + .chk-box {
+      background-color: var(--chk-color, #22c55e);
+      border-color: var(--chk-color, #22c55e);
+    }
+    .chk-input:checked + .chk-box svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased bg-[#09090b] text-[#f4f4f5] selection:bg-zinc-700 selection:text-white">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- DESKTOP SIDEBAR (240px) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-60 lg:fixed lg:inset-y-0 bg-[#0d0d10] hairline-r z-30">
+      <div class="h-16 px-5 flex items-center gap-3 hairline-b">
+        <div id="sidebarLogoMark" class="w-8 h-8 rounded-lg bg-[#16161a] hairline flex items-center justify-center text-[#22c55e]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm font-bold tracking-tight text-[#f4f4f5] truncate">Rendimiento</div>
+          <div class="text-[11px] font-medium text-[#a1a1aa] truncate">Plan de Jesús</div>
+        </div>
+      </div>
+
+      <nav class="flex-1 px-3 py-4 space-y-1" aria-label="Navegación principal">
+        <button onclick="setMainSection('entrenamiento')" id="nav-desk-entrenamiento" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-left">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Entrenamiento</span>
+        </button>
+
+        <button onclick="setMainSection('habitos')" id="nav-desk-habitos" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-left">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>Hábitos</span>
+        </button>
+
+        <button onclick="setMainSection('biblioteca')" id="nav-desk-biblioteca" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-left">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span>Biblioteca</span>
+        </button>
+
+        <button onclick="setMainSection('reglas')" id="nav-desk-reglas" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-left">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span>Reglas</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer: Quick Status -->
+      <div class="p-4 hairline-t space-y-2.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-[#a1a1aa]">Hábitos hoy</span>
+          <span id="sidebarHabitsToday" class="font-mono font-semibold text-[#f59e0b] tabular-nums">0 / 11</span>
+        </div>
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-[#a1a1aa]">Semana activa</span>
+          <span id="sidebarWeekStatus" class="font-mono font-semibold text-[#22c55e] tabular-nums">0%</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div class="flex-1 lg:pl-60 flex flex-col min-w-0">
+
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-20 h-16 bg-[#09090b]/95 backdrop-blur-sm hairline-b px-4 sm:px-6 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="lg:hidden w-8 h-8 rounded-lg bg-[#16161a] hairline flex items-center justify-center text-[#22c55e] shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 id="pageHeaderTitle" class="text-sm sm:text-base font-bold tracking-tight text-[#f4f4f5] truncate">Entrenamiento</h1>
+            <p id="pageHeaderSubtitle" class="text-[11px] text-[#a1a1aa] truncate">Microciclo semanal • Plan de Jesús</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="openBackupModal()" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#111114] hover:bg-[#16161a] hairline text-xs font-semibold text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors" title="Respaldo de datos JSON">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span class="hidden sm:inline">Respaldo</span>
+          </button>
+
+          <button onclick="toggleTimerDrawer()" id="headerTimerBtn" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#111114] hover:bg-[#16161a] hairline text-xs font-semibold text-[#f4f4f5] transition-colors">
+            <svg class="w-4 h-4 text-[#22c55e]" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <circle cx="12" cy="13" r="8"></circle>
+              <polyline points="12 9 12 13 15 15"></polyline>
+              <line x1="9" y1="2" x2="15" y2="2"></line>
+            </svg>
+            <span id="headerTimerText" class="font-mono tabular-nums">Cronómetro</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN BODY -->
+      <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 pb-24 lg:pb-10 space-y-6">
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 1: ENTRENAMIENTO -->
+        <!-- ========================================================= -->
+        <section id="section-entrenamiento" class="space-y-6">
+
+          <!-- Selector de Plan + Semana A/B -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#111114] hairline rounded-xl p-3">
+            <div class="grid grid-cols-2 sm:inline-flex gap-1.5 bg-[#09090b] p-1 rounded-lg hairline">
+              <button id="btnPlanFutbol" onclick="setPlan('futbol')" class="px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="12 7 16 10 14.5 15 9.5 15 8 10 12 7"></polygon>
+                </svg>
+                <span class="truncate">Plan Fútbol</span>
+              </button>
+              <button id="btnPlanFuerza" onclick="setPlan('fuerza')" class="px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path d="M6.5 6.5h11"></path>
+                  <path d="M6.5 17.5h11"></path>
+                  <path d="M3 10v4"></path>
+                  <path d="M21 10v4"></path>
+                  <path d="M6 8v8"></path>
+                  <path d="M18 8v8"></path>
+                </svg>
+                <span class="truncate">Fuerza y Pliometría</span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-2.5">
+              <div id="weekSelectorGroup" class="inline-flex items-center p-1 rounded-lg bg-[#09090b] hairline">
+                <button id="btnWeekA" onclick="setWeek('A')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-colors">Semana A</button>
+                <button id="btnWeekB" onclick="setWeek('B')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-colors">Semana B</button>
+              </div>
+              <div id="progressiveBadge" class="hidden items-center gap-2 px-3 py-1.5 rounded-lg bg-[#3b82f6]/10 border border-[#3b82f6]/30 text-[#60a5fa] text-xs font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#3b82f6]"></span>
+                Microciclo Progresivo
+              </div>
+            </div>
+          </div>
+
+          <!-- KPIs + Gráfica de Rendimiento -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Panel KPIs -->
+            <div class="lg:col-span-5 bg-[#111114] hairline rounded-xl p-5 flex flex-col justify-between gap-5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-[#a1a1aa]">Progreso Semanal</p>
+                  <h2 id="trainingPlanHeading" class="text-lg font-bold text-[#f4f4f5] mt-0.5">Plan Fútbol (Técnica y Táctica)</h2>
+                </div>
+                <button onclick="openResetModal()" class="text-xs font-medium text-[#a1a1aa] hover:text-red-400 px-2.5 py-1.5 rounded-md hover:bg-red-500/10 transition-colors">
+                  Reiniciar semana
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="bg-[#16161a] hairline rounded-lg p-3.5">
+                  <p class="text-xs text-[#a1a1aa]">Sesiones (Lun–Vie)</p>
+                  <div class="flex items-baseline gap-1.5 mt-1.5">
+                    <span id="statDaysCompleted" class="font-mono font-bold text-2xl text-[#22c55e] tabular-nums">0</span>
+                    <span class="font-mono text-xs text-[#71717a]">/ 5</span>
+                  </div>
+                </div>
+                <div class="bg-[#16161a] hairline rounded-lg p-3.5">
+                  <p class="text-xs text-[#a1a1aa]">Ejercicios marcados</p>
+                  <div class="flex items-baseline gap-1.5 mt-1.5">
+                    <span id="statExercisesPct" class="font-mono font-bold text-2xl text-[#f4f4f5] tabular-nums">0%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex justify-between text-xs">
+                  <span id="progressWeekLabel" class="text-[#a1a1aa] font-medium">Plan Fútbol • Semana A</span>
+                  <span id="progressCountLabel" class="font-mono font-semibold text-[#22c55e] tabular-nums">0 / 0 bloques</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-[#16161a] overflow-hidden">
+                  <div id="weeklyProgressBar" class="h-full rounded-full bg-[#22c55e] transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs text-[#a1a1aa] pt-3 hairline-t">
+                <span>Objetivo Sábado: <strong class="font-mono text-[#f4f4f5]">10/10</strong></span>
+                <span id="weekRotationHint" class="font-medium text-[#a1a1aa]">Rotación Semana A/B</span>
+              </div>
+            </div>
+
+            <!-- Gráfica Chart.js -->
+            <div class="lg:col-span-7 bg-[#111114] hairline rounded-xl p-5 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div>
+                  <h2 id="chartTitle" class="text-sm font-bold text-[#f4f4f5]">Pico de Rendimiento en la Semana</h2>
+                  <p class="text-xs text-[#a1a1aa]">Haz clic en cualquier punto para abrir el detalle del día</p>
+                </div>
+                <span class="font-mono text-[11px] font-medium px-2 py-1 rounded-md bg-[#16161a] hairline text-[#a1a1aa]">1 – 10</span>
+              </div>
+              <div class="relative w-full h-52 sm:h-56">
+                <canvas id="performanceChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selector de Días (Lun - Dom) -->
+          <div id="dayPillsContainer" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
+
+          <!-- Detalle del Día Seleccionado -->
+          <div id="dayDetailContainer" class="bg-[#111114] hairline rounded-xl p-5 sm:p-6 space-y-6"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 2: TRACKER DE HÁBITOS -->
+        <!-- ========================================================= -->
+        <section id="section-habitos" class="hidden space-y-6">
+
+          <!-- Barra de controles del mes + Botón Nuevo Hábito -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#111114] hairline rounded-xl p-3.5">
+            <div class="flex items-center gap-2">
+              <button onclick="changeHabitMonth(-1)" class="p-2 rounded-lg bg-[#16161a] hover:bg-[#1f1f25] hairline text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors" aria-label="Mes anterior">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <div id="habitMonthLabel" class="min-w-[150px] text-center text-sm font-bold text-[#f4f4f5] capitalize">Diciembre 2026</div>
+              <button onclick="changeHabitMonth(1)" class="p-2 rounded-lg bg-[#16161a] hover:bg-[#1f1f25] hairline text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors" aria-label="Mes siguiente">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+              <button onclick="goToTodayMonth()" class="px-3 py-2 rounded-lg bg-[#16161a] hover:bg-[#1f1f25] hairline text-xs font-semibold text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors">
+                Hoy
+              </button>
+            </div>
+
+            <button onclick="openAddHabitModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#f59e0b] hover:bg-[#d97706] text-[#09090b] text-xs sm:text-sm font-bold transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <span>Nuevo hábito</span>
+            </button>
+          </div>
+
+          <!-- KPIs de Hábitos -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="bg-[#111114] hairline rounded-xl p-4">
+              <p class="text-xs text-[#a1a1aa]">Cumplimiento mensual</p>
+              <div id="kpiHabitMonthPct" class="font-mono font-bold text-2xl text-[#f59e0b] mt-1.5 tabular-nums">0%</div>
+              <p id="kpiHabitMonthSub" class="text-[11px] text-[#71717a] mt-1">0 checks en el mes</p>
+            </div>
+            <div class="bg-[#111114] hairline rounded-xl p-4">
+              <p class="text-xs text-[#a1a1aa]">Racha actual (&ge;70%)</p>
+              <div class="flex items-baseline gap-1.5 mt-1.5">
+                <span id="kpiHabitStreak" class="font-mono font-bold text-2xl text-[#f4f4f5] tabular-nums">0</span>
+                <span class="text-xs text-[#a1a1aa]">días</span>
+              </div>
+              <p class="text-[11px] text-[#71717a] mt-1">Días consecutivos sólidos</p>
+            </div>
+            <div class="bg-[#111114] hairline rounded-xl p-4">
+              <p class="text-xs text-[#a1a1aa]">Hábitos hoy</p>
+              <div id="kpiHabitToday" class="font-mono font-bold text-2xl text-[#22c55e] mt-1.5 tabular-nums">0 / 11</div>
+              <p id="kpiHabitTodayDate" class="text-[11px] text-[#71717a] mt-1">Fecha actual</p>
+            </div>
+            <div class="bg-[#111114] hairline rounded-xl p-4">
+              <p class="text-xs text-[#a1a1aa]">Mejor hábito del mes</p>
+              <div id="kpiHabitBest" class="text-sm font-bold text-[#f4f4f5] mt-2 truncate">—</div>
+              <p id="kpiHabitBestPct" class="font-mono text-[11px] text-[#f59e0b] mt-1 tabular-nums">0%</p>
+            </div>
+          </div>
+
+          <!-- Vista Rápida de Hoy + Nota Diaria -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-8 bg-[#111114] hairline rounded-xl p-5 space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <h2 class="text-sm font-bold text-[#f4f4f5]">Checklist de Hoy</h2>
+                  <p id="todayFullDateLabel" class="text-xs text-[#a1a1aa] capitalize">Hoy</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span id="todayProgressPct" class="font-mono text-xs font-bold text-[#f59e0b] tabular-nums">0%</span>
+                  <div class="w-24 h-2 rounded-full bg-[#16161a] overflow-hidden">
+                    <div id="todayProgressBar" class="h-full bg-[#f59e0b] transition-all duration-300" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+              <div id="todayHabitsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            </div>
+
+            <div class="lg:col-span-4 bg-[#111114] hairline rounded-xl p-5 flex flex-col justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-sm font-bold text-[#f4f4f5]">Nota del día</h2>
+                  <span id="noteSavedStatus" class="text-[11px] text-[#71717a]">Guardado automático</span>
+                </div>
+                <p class="text-xs text-[#a1a1aa]">Registra aprendizajes de programación, inglés, ajedrez o sensaciones del entrenamiento.</p>
+              </div>
+              <textarea id="dailyNoteInput" rows="7" placeholder="Escribe tus notas o plan para hoy..." class="w-full flex-1 bg-[#16161a] hairline rounded-lg p-3 text-sm text-[#f4f4f5] placeholder-[#52525b] focus:outline-none focus:border-[#f59e0b] resize-none"></textarea>
+            </div>
+          </div>
+
+          <!-- Registro Mensual (Matriz Interactiva) -->
+          <div class="bg-[#111114] hairline rounded-xl overflow-hidden">
+            <div class="p-4 sm:p-5 hairline-b flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold text-[#f4f4f5]">Registro Mensual</h2>
+                <p class="text-xs text-[#a1a1aa]">Haz clic en cualquier celda para marcar o desmarcar un hábito. Desliza horizontalmente para ver todo el mes.</p>
+              </div>
+              <span class="text-[11px] font-mono text-[#a1a1aa] bg-[#16161a] hairline px-2.5 py-1 rounded-md">Matriz interactiva</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-left">
+                <thead id="habitMatrixHead" class="bg-[#16161a] hairline-b"></thead>
+                <tbody id="habitMatrixBody" class="divide-y divide-[#27272a]"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Gráficos de Hábitos -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 bg-[#111114] hairline rounded-xl p-5 flex flex-col">
+              <div class="mb-4">
+                <h2 class="text-sm font-bold text-[#f4f4f5]">Evolución Diaria de Cumplimiento (%)</h2>
+                <p class="text-xs text-[#a1a1aa]">Porcentaje de hábitos completados cada día del mes seleccionado</p>
+              </div>
+              <div class="relative w-full h-60">
+                <canvas id="habitDailyChart"></canvas>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-[#111114] hairline rounded-xl p-5 flex flex-col">
+              <div class="mb-4">
+                <h2 class="text-sm font-bold text-[#f4f4f5]">Cumplimiento por Hábito (%)</h2>
+                <p class="text-xs text-[#a1a1aa]">Ordenado de mayor a menor constancia en el mes</p>
+              </div>
+              <div class="relative w-full h-60">
+                <canvas id="habitRankingChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 3: BIBLIOTECA DE VIDEOS (11 ASPECTOS) -->
+        <!-- ========================================================= -->
+        <section id="section-biblioteca" class="hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-[#f4f4f5]">Biblioteca de Videos — 11 Aspectos</h2>
+              <p class="text-xs sm:text-sm text-[#a1a1aa]">Frecuencia semanal recomendada, notas técnicas y acceso directo a YouTube.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 bg-[#111114] p-1 rounded-lg hairline">
+              <button onclick="setLibraryFilter('all')" id="lib-filter-all" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-colors">Todos (11)</button>
+              <button onclick="setLibraryFilter('futbol')" id="lib-filter-futbol" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-colors">Fútbol (9)</button>
+              <button onclick="setLibraryFilter('fisico')" id="lib-filter-fisico" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-colors">Físico y Explosividad (2)</button>
+            </div>
+          </div>
+          <div id="libraryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 4: REGLAS DEL ENTRENADOR -->
+        <!-- ========================================================= -->
+        <section id="section-reglas" class="hidden space-y-5">
+          <div>
+            <h2 class="text-lg font-bold text-[#f4f4f5]">Reglas del Entrenador</h2>
+            <p class="text-xs sm:text-sm text-[#a1a1aa]">Principios fundamentales para progresar sin sobrecargas en fútbol, fuerza y pliometría.</p>
+          </div>
+          <div id="rulesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0d0d10]/95 backdrop-blur-sm hairline-t grid grid-cols-4 h-16" aria-label="Navegación móvil">
+    <button onclick="setMainSection('entrenamiento')" id="nav-mob-entrenamiento" class="flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <span>Entreno</span>
+    </button>
+    <button onclick="setMainSection('habitos')" id="nav-mob-habitos" class="flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+      <span>Hábitos</span>
+    </button>
+    <button onclick="setMainSection('biblioteca')" id="nav-mob-biblioteca" class="flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+      <span>Biblioteca</span>
+    </button>
+    <button onclick="setMainSection('reglas')" id="nav-mob-reglas" class="flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+      <span>Reglas</span>
+    </button>
+  </nav>
+
+  <!-- SLIDE-OVER CRONÓMETRO PRO -->
+  <div id="timerDrawer" class="fixed bottom-20 lg:bottom-5 right-4 left-4 sm:left-auto sm:w-96 z-40 bg-[#111114] hairline rounded-xl shadow-2xl shadow-black/80 transition-all duration-200 translate-y-6 opacity-0 pointer-events-none">
+    <div class="p-4 space-y-4">
+      <div class="flex items-center justify-between pb-3 hairline-b">
+        <div class="flex items-center gap-2">
+          <span id="timerStatusDot" class="w-2 h-2 rounded-full bg-[#52525b]"></span>
+          <h3 class="text-sm font-bold text-[#f4f4f5]">Cronómetro Pro</h3>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="toggleTimerSound()" id="btnTimerSound" class="px-2.5 py-1 rounded-md bg-[#16161a] hover:bg-[#1f1f25] hairline text-[11px] font-semibold text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors">
+            Sonido: ON
+          </button>
+          <button onclick="toggleTimerDrawer()" class="p-1.5 rounded-md bg-[#16161a] hover:bg-[#1f1f25] hairline text-[#a1a1aa] hover:text-[#f4f4f5]" aria-label="Cerrar cronómetro">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-lg bg-[#09090b] hairline p-4 text-center">
+        <div id="timerPhaseLabel" class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#22c55e] mb-1">LISTO</div>
+        <div id="timerClock" class="font-mono font-bold text-5xl tracking-tight text-[#f4f4f5] tabular-nums">00:25</div>
+        <div id="timerRoundLabel" class="text-xs text-[#a1a1aa] mt-1.5">Preset: HIIT 25s / 15s</div>
+      </div>
+
+      <div class="grid grid-cols-4 gap-1.5">
+        <button onclick="selectPreset('hiit25')" class="px-2 py-2 rounded-md text-[11px] font-mono font-semibold bg-[#16161a] hover:bg-[#1f1f25] hairline text-[#f4f4f5] transition-colors">25/15</button>
+        <button onclick="selectPreset('hiit20')" class="px-2 py-2 rounded-md text-[11px] font-mono font-semibold bg-[#16161a] hover:bg-[#1f1f25] hairline text-[#f4f4f5] transition-colors">20/15</button>
+        <button onclick="selectPreset('plio30')" class="px-2 py-2 rounded-md text-[11px] font-mono font-semibold bg-[#16161a] hover:bg-[#1f1f25] hairline text-[#60a5fa] transition-colors">30/20</button>
+        <button onclick="selectPreset('rest40')" class="px-2 py-2 rounded-md text-[11px] font-mono font-semibold bg-[#16161a] hover:bg-[#1f1f25] hairline text-[#a1a1aa] transition-colors">40s</button>
+        <button onclick="selectPreset('rest60')" class="px-2 py-2 rounded-md text-[11px] font-mono font-semibold bg-[#16161a] hover:bg-[#1f1f25] hairline text-[#a1a1aa] transition-colors">60s</button>
+        <button onclick="selectPreset('rest90')" class="px-2 py-2 rounded-md text-[11px] font-mono font-semibold bg-[#16161a] hover:bg-[#1f1f25] hairline text-[#a1a1aa] transition-colors">90s</button>
+        <button onclick="selectPreset('min10')" class="px-2 py-2 rounded-md text-[11px] font-mono font-semibold bg-[#16161a] hover:bg-[#1f1f25] hairline text-[#a1a1aa] transition-colors">10m</button>
+        <button onclick="selectPreset('min20')" class="px-2 py-2 rounded-md text-[11px] font-mono font-semibold bg-[#16161a] hover:bg-[#1f1f25] hairline text-[#a1a1aa] transition-colors">20m</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="startTimer()" class="py-2 rounded-lg bg-[#22c55e] hover:bg-[#16a34a] text-[#09090b] font-bold text-xs transition-colors">Iniciar</button>
+        <button onclick="pauseTimer()" class="py-2 rounded-lg bg-[#16161a] hover:bg-[#1f1f25] hairline text-[#f59e0b] font-bold text-xs transition-colors">Pausar</button>
+        <button onclick="resetTimer()" class="py-2 rounded-lg bg-[#16161a] hover:bg-[#1f1f25] hairline text-[#f4f4f5] font-bold text-xs transition-colors">Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: REINICIAR SEMANA -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+    <div class="bg-[#111114] hairline rounded-xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+      <h3 class="text-base font-bold text-[#f4f4f5]">Reiniciar semana</h3>
+      <p id="resetModalText" class="text-sm text-[#a1a1aa]">Se desmarcarán todos los ejercicios del plan actual.</p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button onclick="closeResetModal()" class="px-3.5 py-2 rounded-lg bg-[#16161a] hover:bg-[#1f1f25] hairline text-xs font-semibold text-[#f4f4f5]">Cancelar</button>
+        <button onclick="confirmResetWeek()" class="px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-bold text-white">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NUEVO HÁBITO -->
+  <div id="addHabitModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+    <div class="bg-[#111114] hairline rounded-xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-[#f4f4f5]">Añadir nuevo hábito</h3>
+        <button onclick="closeAddHabitModal()" class="text-[#a1a1aa] hover:text-[#f4f4f5]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="newHabitName" class="block text-xs font-semibold text-[#a1a1aa] mb-1">Nombre del hábito</label>
+          <input id="newHabitName" type="text" placeholder="Ej. Meditar 10 minutos" class="w-full bg-[#16161a] hairline rounded-lg px-3 py-2 text-sm text-[#f4f4f5] placeholder-[#52525b] focus:outline-none focus:border-[#f59e0b]" />
+        </div>
+        <div>
+          <label for="newHabitCategory" class="block text-xs font-semibold text-[#a1a1aa] mb-1">Categoría</label>
+          <select id="newHabitCategory" class="w-full bg-[#16161a] hairline rounded-lg px-3 py-2 text-sm text-[#f4f4f5] focus:outline-none focus:border-[#f59e0b]">
+            <option value="Salud">Salud</option>
+            <option value="Nutrición">Nutrición</option>
+            <option value="Crecimiento">Crecimiento</option>
+            <option value="Mente">Mente</option>
+            <option value="Disciplina">Disciplina</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button onclick="closeAddHabitModal()" class="px-3.5 py-2 rounded-lg bg-[#16161a] hover:bg-[#1f1f25] hairline text-xs font-semibold text-[#f4f4f5]">Cancelar</button>
+        <button onclick="confirmAddHabit()" class="px-3.5 py-2 rounded-lg bg-[#f59e0b] hover:bg-[#d97706] text-xs font-bold text-[#09090b]">Guardar hábito</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ELIMINAR HÁBITO -->
+  <div id="deleteHabitModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+    <div class="bg-[#111114] hairline rounded-xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+      <h3 class="text-base font-bold text-[#f4f4f5]">Eliminar hábito</h3>
+      <p id="deleteHabitText" class="text-sm text-[#a1a1aa]">¿Seguro que deseas eliminar este hábito?</p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button onclick="closeDeleteHabitModal()" class="px-3.5 py-2 rounded-lg bg-[#16161a] hover:bg-[#1f1f25] hairline text-xs font-semibold text-[#f4f4f5]">Cancelar</button>
+        <button onclick="confirmDeleteHabit()" class="px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-bold text-white">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RESPALDO JSON -->
+  <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+    <div class="bg-[#111114] hairline rounded-xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-[#f4f4f5]">Respaldo de Datos (JSON)</h3>
+        <button onclick="closeBackupModal()" class="text-[#a1a1aa] hover:text-[#f4f4f5]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <p class="text-xs text-[#a1a1aa] leading-relaxed">
+        Exporta un archivo JSON con todo tu historial de entrenamientos, hábitos, notas y configuraciones para guardarlo de forma segura o restaurarlo en otro dispositivo.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+        <button onclick="exportDataJSON()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#22c55e] hover:bg-[#16a34a] text-[#09090b] text-xs font-bold transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Exportar JSON
+        </button>
+        <label class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#16161a] hover:bg-[#1f1f25] hairline text-[#f4f4f5] text-xs font-bold cursor-pointer transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          Importar JSON
+          <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" onchange="importDataJSON(event)" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-20 right-4 z-50 px-4 py-2.5 rounded-lg bg-[#16161a] hairline text-[#f4f4f5] text-xs font-semibold shadow-xl transition-all duration-200 translate-x-[130%] opacity-0">
+    Actualizado
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATOS EXACTOS: PLAN FÚTBOL, PLAN FUERZA, BIBLIOTECA, REGLAS Y HÁBITOS
+    // =========================================================================
+    const FUTBOL_DAYS_DATA = [
+      {
+        id: 'lunes', short: 'Lun', name: 'Lunes', tag: 'Recuperación', intensityLabel: 'Intensidad baja', duration: '~40 min', level: 3, isTrainingDay: true,
+        badgeClass: 'bg-sky-500/10 text-sky-400 border-sky-500/25', dotColor: '#38bdf8',
+        objective: 'Soltar piernas del fin de semana, recuperar rango articular y sumar toques sin fatiga.',
+        tip: 'Prioriza la fluidez y la buena respiración. Hoy no buscamos cansancio, sino activar articulaciones y sumar toques limpios.',
+        exercises: (week) => [
+          {
+            id: 'lun-movilidad', title: 'Movilidad completa (NicFut)', duration: '10 min', category: 'Movilidad',
+            description: '12 ejercicios guiados: cadera, psoas, rotaciones, paloma, aductores, isquiotibiales, espalda, tobillo y sentadilla profunda.',
+            videoUrl: 'https://www.youtube.com/watch?v=6E21CZNEkWw', videoLabel: 'Ver rutina de Movilidad'
+          },
+          {
+            id: 'lun-control', title: 'Control aéreo contra pared', duration: '10 min', category: 'Control de balón',
+            description: '3 progresiones contra pared (parte interna, muslo y parte externa, alternando ambos perfiles) a ritmo suave.',
+            videoUrl: 'https://www.youtube.com/watch?v=lph25EDQc6c', videoLabel: 'Ver Short de Control Aéreo'
+          },
+          week === 'A'
+            ? {
+                id: 'lun-vision-A', title: 'Visión periférica con pelota de tenis', duration: '10 min', category: 'Visión de juego • Semana A',
+                description: 'De lado a lado con vista al frente, bicicleta coordinada y juego de manos con skipping (3 series x 1 min c/u).',
+                videoUrl: 'https://www.youtube.com/watch?v=WuAGRkfY8nI', videoLabel: 'Ver video Pelota de Tenis'
+              }
+            : {
+                id: 'lun-vision-B', title: 'Pre-scanning con números aleatorios', duration: '10 min', category: 'Visión de juego • Semana B',
+                description: 'Ejercicios 1 y 4 a ritmo controlado: dominadas + recepción dirigida y pase raso + recepción con parte externa.',
+                videoUrl: 'https://www.youtube.com/watch?v=Mg_g3WW-CXI', videoLabel: 'Ver video Pre-Scanning'
+              },
+          {
+            id: 'lun-pase', title: 'Pase suave con pared', duration: '10 min', category: 'Pase',
+            description: 'Solo los 2 primeros bloques de la rutina con pared, priorizando precisión y buen perfil sobre la velocidad.',
+            videoUrl: 'https://www.youtube.com/watch?v=j6o8zCMmtvQ', videoLabel: 'Ver rutina de Pase'
+          }
+        ]
+      },
+      {
+        id: 'martes', short: 'Mar', name: 'Martes', tag: 'Carga alta', intensityLabel: 'Día de Tiro y Regate', duration: '~65–70 min', level: 7, isTrainingDay: true,
+        badgeClass: 'bg-orange-500/10 text-orange-400 border-orange-500/25', dotColor: '#f97316',
+        objective: 'Concentrar todo el trabajo de tiro con piernas frescas, junto a regate explosivo.',
+        tip: 'Si tus disparos pierden fuerza o precisión por cansancio, haz una pausa de 2 minutos. En el tiro vale más un golpeo limpio que diez patadas cansadas.',
+        exercises: (week) => [
+          {
+            id: 'mar-calentamiento', title: 'Calentamiento dinámico', duration: '10 min', category: 'Preparación',
+            description: 'Trote suave, movilidad de cadera/isquiotibiales y 3–4 progresiones cortas (clave antes de patear fuerte).',
+            videoUrl: null
+          },
+          week === 'A'
+            ? {
+                id: 'mar-regate-A', title: 'Bicicletas letales HIIT', duration: '10–15 min', category: 'Regate explosivo • Semana A',
+                description: '3 series de 5 variantes explosivas (25s de trabajo / 15s de descanso). Usa el preset HIIT 25/15 del cronómetro.',
+                videoUrl: 'https://www.youtube.com/watch?v=DFsD7sGKk54', videoLabel: 'Ver Bicicletas HIIT'
+              }
+            : {
+                id: 'mar-regate-B', title: 'Técnica + Resistencia HIIT (2 bloques)', duration: '10–15 min', category: 'Regate explosivo • Semana B',
+                description: 'Solo los 2 primeros bloques: ochos con externa/planta/croqueta, cambios de perfil y bicicletas (20s trabajo / 15s descanso).',
+                videoUrl: 'https://www.youtube.com/watch?v=KzkwU7_aCgk', videoLabel: 'Ver Técnica + Resistencia'
+              },
+          week === 'A'
+            ? {
+                id: 'mar-tiro-A', title: 'Bloque único de Tiro — Precisión, perfilamiento y 1v1', duration: '40–45 min', category: 'Tiro • Semana A',
+                description: 'Secuencia completa de 4 ejercicios enfocados en golpeo limpio y toma de decisión:',
+                subitems: [
+                  'Ejercicio 1 (Tiro a pared): 10 min para calentar el golpeo con ambos pies.',
+                  'Ejercicio 4 (Box touch to shot): 10 min trabajando recepción orientada de espaldas y remate.',
+                  'Ejercicio 3 (1v1 a tiro): 10–12 min encarando por izquierda, centro y derecha.',
+                  'Ejercicio 2 (Penales o tiros libres): 10 min al final para cerrar afinando puntería.'
+                ],
+                videoUrl: 'https://www.youtube.com/watch?v=4YJx-UjzgnE', videoLabel: 'Ver 7 Ejercicios de Tiro'
+              }
+            : {
+                id: 'mar-tiro-B', title: 'Bloque único de Tiro — Conducción, espacios reducidos e instinto', duration: '40–45 min', category: 'Tiro • Semana B',
+                description: 'Secuencia completa de 4 ejercicios dinámicos a alta intensidad:',
+                subitems: [
+                  'Ejercicio 1 (Tiro a pared): 8–10 min de ajuste técnico.',
+                  'Ejercicio 5 (El Diamante): 10 min de conducción rápida y tiro en movimiento.',
+                  'Ejercicio 6 (Ronaldinho + 1v1 + Tiro): 10 min priorizando velocidad y calidad en cada intento.',
+                  'Ejercicio 7 (Tiro posicional sin restricciones): 12–15 min repartidos entre ambos perfiles al 100%, descansando caminando entre repeticiones.'
+                ],
+                videoUrl: 'https://www.youtube.com/watch?v=4YJx-UjzgnE', videoLabel: 'Ver 7 Ejercicios de Tiro'
+              }
+        ]
+      },
+      {
+        id: 'miercoles', short: 'Mié', name: 'Miércoles', tag: 'Carga alta / Pico', intensityLabel: 'Intensidad máxima', duration: '~65–75 min', level: 8, isTrainingDay: true,
+        badgeClass: 'bg-rose-500/10 text-rose-400 border-rose-500/25', dotColor: '#f43f5e',
+        objective: 'Construir motor aeróbico, resistencia anaeróbica y técnica bajo fatiga.',
+        tip: 'Es el día más exigente de la semana. Hidrátate bien entre bloques y mantén la cabeza arriba cuando llegue el cansancio.',
+        exercises: (week) => [
+          {
+            id: 'mie-resistencia', title: 'Resistencia completa + Circuito fuerza-cardio', duration: '45–50 min', category: 'Resistencia',
+            description: 'Calentamiento dinámico, trote aeróbico (20–25 min), 5 vueltas a media cancha con cambios de ritmo (o 30s rápido / 1 min medio), suicidios anaeróbicos en 5 conos y 3 vueltas al circuito de fuerza-cardio sin pausa (escaladoras, desplantes, toques de hombro, sentadillas y sentadillas laterales intercalados con 15s de jumping jacks o skipping).',
+            videoUrl: 'https://www.youtube.com/watch?v=3TJ8dGnG4i4', videoLabel: 'Ver rutina de Resistencia'
+          },
+          week === 'A'
+            ? {
+                id: 'mie-vision-A', title: 'Visión de juego bajo fatiga (Pre-scanning)', duration: '10–15 min', category: 'Visión de juego • Semana A',
+                description: 'Números aleatorios: Ejercicios 2, 3 y 5 (pases de primera, pases con bote y reacción en 5 discos).',
+                videoUrl: 'https://www.youtube.com/watch?v=Mg_g3WW-CXI', videoLabel: 'Ver video Pre-Scanning'
+              }
+            : {
+                id: 'mie-vision-B', title: 'Visión de juego bajo fatiga (Pelota de tenis)', duration: '10–15 min', category: 'Visión de juego • Semana B',
+                description: 'Los 3 ejercicios con pelota de tenis manteniendo ritmo alto pese al cansancio.',
+                videoUrl: 'https://www.youtube.com/watch?v=WuAGRkfY8nI', videoLabel: 'Ver video Pelota de Tenis'
+              },
+          {
+            id: 'mie-calma', title: 'Vuelta a la calma', duration: '5–10 min', category: 'Recuperación',
+            description: 'Estiramientos suaves de tren inferior (cuádriceps, isquiotibiales, gemelos y glúteos) para acelerar la recuperación.',
+            videoUrl: null
+          }
+        ]
+      },
+      {
+        id: 'jueves', short: 'Jue', name: 'Jueves', tag: 'Ajuste', intensityLabel: 'Intensidad media (sin tiro)', duration: '~55 min', level: 6, isTrainingDay: true,
+        badgeClass: 'bg-amber-500/10 text-amber-400 border-amber-500/25', dotColor: '#f59e0b',
+        objective: 'Pulir precisión, perfiles, regate limpio y juego aéreo bajando el impacto físico.',
+        tip: 'Hoy dejamos descansar las piernas del golpeo fuerte. Enfócate en girar la cabeza antes de recibir y bajar tu centro de gravedad en las fintas.',
+        exercises: () => [
+          {
+            id: 'jue-movilidad', title: 'Movilidad completa (NicFut)', duration: '10 min', category: 'Movilidad',
+            description: 'Rutina completa de 12 ejercicios guiados para soltar cadera, espalda y tobillos tras el pico del miércoles.',
+            videoUrl: 'https://www.youtube.com/watch?v=6E21CZNEkWw', videoLabel: 'Ver rutina de Movilidad'
+          },
+          {
+            id: 'jue-pase', title: 'Pase y Recepción orientada (4 bloques)', duration: '20 min', category: 'Pase y Orientación',
+            description: 'Rutina completa de 4 bloques con pared (pases de primera, recepción interna, arrastre con planta, recepción externa, triángulo y bote pronto). Ajuste: gira la cabeza rápidamente sobre el hombro (pre-scanning) antes de recibir cada balón.',
+            videoUrl: 'https://www.youtube.com/watch?v=j6o8zCMmtvQ', videoLabel: 'Ver rutina de Pase (20 min)'
+          },
+          {
+            id: 'jue-regate', title: 'Regate técnico — Fintas estilo Messi', duration: '15 min', category: 'Regate',
+            description: 'Finta corporal, doble finta, croqueta con amague, giro en 2 toques de espaldas y engaño abriendo el compás. Enfócate en bajar el centro de gravedad con ambos perfiles.',
+            videoUrl: 'https://www.youtube.com/watch?v=R5aBgUKG1rE', videoLabel: 'Ver Fintas de Messi'
+          },
+          {
+            id: 'jue-cabeceo', title: 'Cabeceo completo con pared', duration: '10 min', category: 'Cabeceo',
+            description: 'Los 5 ejercicios con pared (perfilado con torso y cuello, doble contacto amortiguar+remate, reto de 5 seguidos por perfil, salto y cabeceo aéreo, dominadas con cabeza) con pausas breves.',
+            videoUrl: 'https://www.youtube.com/watch?v=FRjuXofWsnQ', videoLabel: 'Ver 5 Ejercicios de Cabeceo'
+          }
+        ]
+      },
+      {
+        id: 'viernes', short: 'Vie', name: 'Viernes', tag: 'Activación', intensityLabel: 'Corta y explosiva', duration: '~25 min', level: 7.5, isTrainingDay: true,
+        badgeClass: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25', dotColor: '#22c55e',
+        objective: 'Despertar el sistema nervioso y sensaciones con el balón sin generar cansancio antes del sábado.',
+        tip: 'No te pases de los 25 minutos. Debes terminar sintiéndote más rápido y con ganas de jugar, nunca fatigado.',
+        exercises: () => [
+          {
+            id: 'vie-articulaciones', title: 'Activación articular dinámica', duration: '5 min', category: 'Activación',
+            description: 'Movilidad dinámica rápida: balanceos de pierna, apertura de cadera y activación de tobillos.', videoUrl: null
+          },
+          {
+            id: 'vie-sensibilidad', title: 'Sensibilidad con el balón', duration: '10 min', category: 'Control y Pase',
+            description: '5 min de control aéreo contra pared + 5 min de pase de primera a la pared con perfilamiento rápido.',
+            videoUrl: 'https://www.youtube.com/watch?v=lph25EDQc6c', videoLabel: 'Ver Control Aéreo'
+          },
+          {
+            id: 'vie-chispa', title: 'Chispa neuromuscular', duration: '10 min', category: 'Explosividad',
+            description: '3 series de 15s de bicicletas rápidas (45s de descanso completo) + 4 arranques cortos de 10–15 metros al 90% con 1 minuto de recuperación caminando.',
+            videoUrl: 'https://www.youtube.com/watch?v=DFsD7sGKk54', videoLabel: 'Ver Bicicletas Rápidas'
+          }
+        ]
+      },
+      {
+        id: 'sabado', short: 'Sáb', name: 'Sábado', tag: 'Pico / Partido', intensityLabel: 'Competencia 10/10', duration: 'Día de partido', level: 10, isTrainingDay: false,
+        badgeClass: 'bg-amber-500/10 text-amber-300 border-amber-500/25', dotColor: '#eab308',
+        objective: 'Día de competencia. Llegar fresco, hidratado, con calentamiento previo y enfoque total.',
+        tip: 'Confía en todo lo que entrenaste en la semana. Escanea el campo antes de recibir y disfruta el partido.',
+        exercises: () => [
+          { id: 'sab-prepartido', title: 'Activación pre-partido', duration: '15 min', category: 'Pre-partido', description: 'Movilidad dinámica, toques cortos de confianza y 3 aceleraciones progresivas antes del silbatazo inicial.', videoUrl: null },
+          { id: 'sab-partido', title: 'Partido oficial / Competencia', duration: '90 min', category: 'Rendimiento Pico', description: 'Aplicar el pre-scanning, perfilamiento orientado, precisión en el pase y confianza total en el 1v1 y la definición.', videoUrl: null }
+        ]
+      },
+      {
+        id: 'domingo', short: 'Dom', name: 'Domingo', tag: 'Descanso', intensityLabel: 'Recuperación total', duration: 'Libre', level: 4, isTrainingDay: false,
+        badgeClass: 'bg-zinc-500/10 text-zinc-400 border-zinc-500/25', dotColor: '#71717a',
+        objective: 'Recuperación física y mental para reiniciar el ciclo el lunes.',
+        tip: 'El descanso también entrena. Dormir bien y comer adecuadamente reconstruye tus músculos para la siguiente semana.',
+        exercises: () => [
+          { id: 'dom-descanso', title: 'Descanso activo o total', duration: 'Todo el día', category: 'Recuperación', description: 'Dormir 7–8 horas, hidratarse bien y opcionalmente realizar una caminata ligera o estiramiento suave.', videoUrl: null }
+        ]
+      }
+    ];
+
+    const FUERZA_DAYS_DATA = [
+      {
+        id: 'lunes', short: 'Lun', name: 'Lunes', tag: 'Tren Superior + Core', intensityLabel: 'Intensidad media', duration: '~45 min', level: 5, isTrainingDay: true,
+        badgeClass: 'bg-blue-500/10 text-blue-400 border-blue-500/25', dotColor: '#3b82f6',
+        objective: 'Mientras las piernas se recuperan, construimos fuerza pura en espalda, pecho, brazos y abdomen.',
+        tip: 'Controla siempre la bajada en 2–3 segundos. Usa el preset 90s o 60s del cronómetro entre series.',
+        exercises: () => [
+          { id: 'f-lun-dom-pronas', title: 'Dominadas pronas en barra', duration: '4 series × 4–5 reps', category: 'Espalda y Fuerza', description: 'Técnica limpia, bajada controlada en 2–3 segundos. Descansa 90 segundos entre series.', videoUrl: null },
+          { id: 'f-lun-lag-explosivas', title: 'Lagartijas con aplauso o explosivas', duration: '3 series × 6–8 reps', category: 'Pecho Explosivo', description: 'Empuje máximo despegando las manos del suelo (o subida explosiva controlada). Descansa 90 segundos.', videoUrl: null },
+          { id: 'f-lun-lag-diamante', title: 'Lagartijas diamante', duration: '3 series × 10–12 reps', category: 'Tríceps y Pecho Interno', description: 'Manos juntas formando un diamante bajo el pecho, codos pegados al torso. Descansa 60 segundos.', videoUrl: null },
+          { id: 'f-lun-dom-supinas', title: 'Dominadas supinas (palmas hacia ti)', duration: '3 series × 4–5 reps', category: 'Bíceps y Espalda', description: 'Enfoque directo en bíceps con recorrido completo y bajada controlada. Descansa 90 segundos.', videoUrl: null },
+          {
+            id: 'f-lun-core', title: 'Core de fuerza (3 rondas)', duration: '3 rondas • 45s desc', category: 'Abdomen',
+            description: 'Realiza los 3 ejercicios seguidos y descansa 45 segundos al terminar cada ronda:',
+            subitems: [
+              'Elevaciones de rodillas o piernas colgado en barra (o acostado): 12 reps lentas.',
+              'Plancha abdominal apretando glúteos y abdomen: 45 segundos.',
+              'Russian twists (giros rusos) o escaladoras lentas: 20 reps totales.'
+            ],
+            videoUrl: null
+          }
+        ]
+      },
+      {
+        id: 'martes', short: 'Mar', name: 'Martes', tag: 'Carga alta', intensityLabel: 'Pliometría + Fuerza de Pierna', duration: '~55 min', level: 7.5, isTrainingDay: true,
+        badgeClass: 'bg-orange-500/10 text-orange-400 border-orange-500/25', dotColor: '#f97316',
+        objective: 'Día clave para potenciar explosividad, velocidad de arranque y fuerza en el tren inferior.',
+        tip: 'Prioriza caer suave sobre la punta del pie (metatarso) y usa tenis para correr si entrenas sobre cemento.',
+        exercises: () => [
+          { id: 'f-mar-calentamiento', title: 'Calentamiento articular y dinámico', duration: '15 min', category: 'Preparación obligatoria', description: 'Movilidad de tobillo y cadera, trote suave y 3 aceleraciones cortas para preparar tendones antes de saltar.', videoUrl: null },
+          {
+            id: 'f-mar-plio', title: 'Pliometría completa (3 vueltas)', duration: '15–20 min', category: 'Pliometría',
+            description: '3 vueltas completas (10–30s entre ejercicios, 2 min entre vueltas). Usa el preset 30/20 del cronómetro:',
+            subitems: [
+              'Salto de conejo (30s).',
+              'Salto en cruz en cuadrado (6 derecha / 6 izquierda).',
+              'Salto en cruz a un pie (6 derecha / 6 izquierda).',
+              'Salto cruzado abriendo y cerrando para aductores (30s).',
+              'Sentadilla con split alterno (30s).',
+              'Skipping bajo/alto (5s + 5s, 3 arranques).'
+            ],
+            videoUrl: 'https://www.youtube.com/watch?v=eTn_hgP85k4', videoLabel: 'Ver 6 Ejercicios de Pliometría'
+          },
+          {
+            id: 'f-mar-pierna', title: 'Fuerza de pierna (3 series)', duration: '20 min • 90s desc', category: 'Fuerza Tren Inferior',
+            description: '3 series de cada ejercicio con 90 segundos de descanso:',
+            subitems: [
+              'Sentadilla búlgara (pie trasero en silla o banco): 10 reps por pierna.',
+              'Puente de glúteo a una pierna (isquios y glúteo): 12 reps por pierna.',
+              'Elevación de talones a una pierna (gemelos): 15 reps por pierna.'
+            ],
+            videoUrl: null
+          }
+        ]
+      },
+      {
+        id: 'miercoles', short: 'Mié', name: 'Miércoles', tag: 'Carga alta / Pico', intensityLabel: 'Agilidad + Circuito Full Body', duration: '~50 min', level: 8, isTrainingDay: true,
+        badgeClass: 'bg-rose-500/10 text-rose-400 border-rose-500/25', dotColor: '#f43f5e',
+        objective: 'Combinar máxima rapidez de pies con acondicionamiento metabólico para favorecer la definición.',
+        tip: 'En la escalera de agilidad, descansa 30–40s entre pasadas para que cada repetición sea al 100% de velocidad.',
+        exercises: () => [
+          {
+            id: 'f-mie-agilidad-a', title: 'Escalera de agilidad — Bloque A (Ejercicios 1 al 5)', duration: '12–15 min', category: 'Coordinación y Agilidad',
+            description: '2 pasadas por ejercicio (iniciando con derecha e izquierda), 30–40s de pausa entre pasadas:',
+            subitems: [
+              '1) Dos apoyos por cuadro + pique de 5–6 m.',
+              '2) Por fuera: 2 apoyos y pisotón adentro + sprint.',
+              '3) Abrir y cerrar piernas.',
+              '4) Lateral entrando y saliendo.',
+              '5) Lateral de 2 apoyos + pique.'
+            ],
+            videoUrl: 'https://www.youtube.com/watch?v=MnaT7q2zw-Q', videoLabel: 'Ver 10 Ejercicios de Escalera'
+          },
+          {
+            id: 'f-mie-circuito', title: 'Circuito de fuerza y resistencia muscular', duration: '3–4 vueltas', category: 'Full Body / Definición',
+            description: '30s de descanso entre ejercicios y 2 minutos al finalizar cada vuelta:',
+            subitems: [
+              'Lagartijas estándar a ritmo controlado: 15–18 reps.',
+              'Dominadas (o remo invertido / aguante isométrico): 4–5 reps.',
+              'Fondos de tríceps en silla o banco: 12–15 reps.',
+              'Sentadilla con pausa de 2 segundos abajo: 15 reps.',
+              'Plancha tocando hombros (shoulder taps): 20 toques totales sin mover cadera.'
+            ],
+            videoUrl: null
+          }
+        ]
+      },
+      {
+        id: 'jueves', short: 'Jue', name: 'Jueves', tag: 'Ajuste', intensityLabel: 'Agilidad técnica + Brazos y Abdomen', duration: '~45 min', level: 6, isTrainingDay: true,
+        badgeClass: 'bg-amber-500/10 text-amber-400 border-amber-500/25', dotColor: '#f59e0b',
+        objective: 'Bajar el impacto en piernas y enfocarse en precisión de pies, brazos, hombros y zona media.',
+        tip: 'Cuida el braceo a 90° en la escalera y mantén la espalda baja pegada al piso en el hollow body.',
+        exercises: () => [
+          {
+            id: 'f-jue-agilidad-b', title: 'Escalera de agilidad — Bloque B (Ejercicios 6 al 10)', duration: '12–15 min', category: 'Coordinación y Ritmo',
+            description: '2 pasadas por ejercicio cuidando el braceo a 90° y el equilibrio:',
+            subitems: [
+              '6) Saltos de conejo en metatarso.',
+              '7) Saltos alternos adelante/atrás.',
+              '8) Lateral intercalando afuera/adentro.',
+              '9) 4 saltos a un pie y cambio + sprint.',
+              '10) Bailarina cruzando por delante y por detrás.'
+            ],
+            videoUrl: 'https://www.youtube.com/watch?v=MnaT7q2zw-Q', videoLabel: 'Ver 10 Ejercicios de Escalera'
+          },
+          {
+            id: 'f-jue-brazos', title: 'Brazos y hombros (3 series)', duration: '15 min • 60s desc', category: 'Tren Superior',
+            description: '3 series de cada ejercicio con 60 segundos de descanso:',
+            subitems: [
+              'Lagartijas en pica (pike push-ups para hombros): 8–10 reps.',
+              'Dominadas supinas lentas (bajada en 3 segundos para bíceps): 4 reps.',
+              'Lagartijas cerradas (tríceps): 10–12 reps.'
+            ],
+            videoUrl: null
+          },
+          {
+            id: 'f-jue-abdomen', title: 'Bloque de definición de abdomen (3 rondas)', duration: '10–12 min • 40s desc', category: 'Core y Definición',
+            description: 'Realiza los 3 ejercicios seguidos y descansa 40 segundos entre rondas:',
+            subitems: [
+              'Hollow body hold (cuerpo hueco, espalda baja pegada al piso): 30s.',
+              'Plancha lateral: 30s por cada lado.',
+              'Dead bug (bicho muerto) controlado: 16 reps totales.'
+            ],
+            videoUrl: null
+          }
+        ]
+      },
+      {
+        id: 'viernes', short: 'Vie', name: 'Viernes', tag: 'Activación', intensityLabel: 'Corta y explosiva', duration: '~15 min', level: 7, isTrainingDay: true,
+        badgeClass: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25', dotColor: '#22c55e',
+        objective: 'Despertar el sistema nervioso y mantener el tono muscular sin fatigar antes del sábado.',
+        tip: 'Sesión corta y ligera. Termina sintiéndote ágil, explosivo y con piernas frescas.',
+        exercises: () => [
+          { id: 'f-vie-agilidad', title: 'Agilidad ligera en escalera', duration: '8 min', category: 'Activación Neuromuscular', description: 'Elige 2 ejercicios sencillos de escalera (ej. 1 y 5), solo 2 pasadas rápidas cada uno con recuperación completa.', videoUrl: 'https://www.youtube.com/watch?v=MnaT7q2zw-Q', videoLabel: 'Ver Escalera de Agilidad' },
+          { id: 'f-vie-core', title: 'Activación de core y empuje', duration: '7 min', category: 'Tono Muscular', description: '2 series suaves de 10 lagartijas controladas + 30 segundos de plancha abdominal.', videoUrl: null }
+        ]
+      },
+      {
+        id: 'sabado', short: 'Sáb', name: 'Sábado', tag: 'Pico / Partido', intensityLabel: 'Competencia 10/10', duration: 'Día de partido', level: 10, isTrainingDay: false,
+        badgeClass: 'bg-amber-500/10 text-amber-300 border-amber-500/25', dotColor: '#eab308',
+        objective: 'Día de competencia. Llegar explosivo, fuerte en los duelos y totalmente fresco.',
+        tip: 'Toda la fuerza, agilidad y pliometría de la semana se transfieren hoy a la cancha.',
+        exercises: () => [
+          { id: 'f-sab-partido', title: 'Activación pre-partido y Competencia', duration: 'Partido', category: 'Rendimiento Pico', description: 'Movilidad dinámica, 3 aceleraciones progresivas y enfoque total en el partido.', videoUrl: null }
+        ]
+      },
+      {
+        id: 'domingo', short: 'Dom', name: 'Domingo', tag: 'Descanso', intensityLabel: 'Recuperación total', duration: 'Libre', level: 4, isTrainingDay: false,
+        badgeClass: 'bg-zinc-500/10 text-zinc-400 border-zinc-500/25', dotColor: '#71717a',
+        objective: 'Recuperación muscular y del sistema nervioso para progresar la siguiente semana.',
+        tip: 'Dormir 7–8 horas, hidratarte bien y consumir buena proteína es cuando realmente se construye el músculo.',
+        exercises: () => [
+          { id: 'f-dom-descanso', title: 'Descanso total y recuperación', duration: 'Todo el día', category: 'Recuperación', description: 'Sueño reparador, buena alimentación y estiramientos suaves opcionales.', videoUrl: null }
+        ]
+      }
+    ];
+
+    const LIBRARY_DATA = [
+      { aspect: 'Movilidad', group: 'futbol', freq: '3 a 5 veces / semana', notes: 'Fija los lunes y jueves. 12 ejercicios guiados de cadera, psoas, isquiotibiales, espalda y tobillos.', links: [{ label: 'Rutina NicFut (10 min)', url: 'https://www.youtube.com/watch?v=6E21CZNEkWw' }] },
+      { aspect: 'Visión de juego', group: 'futbol', freq: '2 veces / semana', notes: 'Alterna entre pre-scanning con números aleatorios y visión periférica con pelota de tenis.', links: [{ label: 'Opción A: Pre-Scanning Números', url: 'https://www.youtube.com/watch?v=Mg_g3WW-CXI' }, { label: 'Opción B: Pelota de Tenis', url: 'https://www.youtube.com/watch?v=WuAGRkfY8nI' }] },
+      { aspect: 'Control de balón', group: 'futbol', freq: '2 a 3 veces / semana', notes: 'Bloques cortos de 8–10 min contra pared: parte interna, muslo y externa con ambos perfiles.', links: [{ label: 'Control Aéreo (Short)', url: 'https://www.youtube.com/watch?v=lph25EDQc6c' }] },
+      { aspect: 'Recepción y orientación', group: 'futbol', freq: 'Integrado (Lun, Mar, Jue)', notes: 'Cubierto en Ejercicios 1 y 4 de Visión, Box touch to shot de Tiro y Pase con pared + perfilamiento.', links: [{ label: 'Ver en Pase con Pared', url: 'https://www.youtube.com/watch?v=j6o8zCMmtvQ' }] },
+      { aspect: 'Pase', group: 'futbol', freq: '2 veces / semana', notes: 'Lunes ligero (2 bloques) y Jueves completo (4 bloques de 5 min con pared y pre-scanning).', links: [{ label: 'Rutina de Pase (20 min)', url: 'https://www.youtube.com/watch?v=j6o8zCMmtvQ' }] },
+      { aspect: 'Regate', group: 'futbol', freq: '2 veces / semana', notes: 'Martes formato HIIT explosivo (rotando A y C) y Jueves técnica limpia estilo Messi.', links: [{ label: 'Opción A: Bicicletas HIIT', url: 'https://www.youtube.com/watch?v=DFsD7sGKk54' }, { label: 'Opción B: Fintas de Messi', url: 'https://www.youtube.com/watch?v=R5aBgUKG1rE' }, { label: 'Opción C: Técnica + Resistencia', url: 'https://www.youtube.com/watch?v=KzkwU7_aCgk' }] },
+      { aspect: 'Resistencia', group: 'futbol', freq: '1 vez / semana (Mié)', notes: 'Trote aeróbico, cambios de ritmo, suicidios anaeróbicos y 3 vueltas al circuito fuerza-cardio.', links: [{ label: 'Resistencia Completa', url: 'https://www.youtube.com/watch?v=3TJ8dGnG4i4' }] },
+      { aspect: 'Tiro', group: 'futbol', freq: '1 día concentrado (Mar)', notes: 'Bloque único de 40–45 min rotando Semana A (precisión/1v1) y Semana B (conducción/instinto).', links: [{ label: '7 Ejercicios de Tiro', url: 'https://www.youtube.com/watch?v=4YJx-UjzgnE' }] },
+      { aspect: 'Cabeceo', group: 'futbol', freq: '1 a 2 veces / semana', notes: 'Máximo 10 min por sesión con pared (perfilado, doble toque, salto y dominadas) para cuidar cuello.', links: [{ label: '5 Ejercicios de Cabeceo', url: 'https://www.youtube.com/watch?v=FRjuXofWsnQ' }] },
+      { aspect: 'Coordinación y Agilidad', group: 'fisico', freq: '2 veces / semana + toque Vie', notes: '10 patrones en escalera divididos en Bloque A (Mié: velocidad y arranque) y Bloque B (Jue: equilibrio y ritmo).', links: [{ label: '10 Ejercicios Escalera de Agilidad', url: 'https://www.youtube.com/watch?v=MnaT7q2zw-Q' }] },
+      { aspect: 'Pliometría', group: 'fisico', freq: 'Máx. 1 vez / semana (Mar)', notes: 'Alto impacto: calentamiento obligatorio de 15 min, caer sobre metatarso y usar tenis de correr en cemento.', links: [{ label: '6 Ejercicios Pliométricos', url: 'https://www.youtube.com/watch?v=eTn_hgP85k4' }] }
+    ];
+
+    const RULES_DATA = [
+      { num: '01', title: 'No dupliques la carga si entrenas con equipo', body: 'Si ya tienes entrenamiento físico pesado con tu club el martes o miércoles, no hagas la sesión completa de resistencia ese mismo día. Recorta la rutina a solo los suicidios anaeróbicos o muévela a una semana sin carga física intensa.' },
+      { num: '02', title: 'Calidad sobre cantidad en Tiro y Regate', body: 'Si notas que tus disparos pierden fuerza o precisión, o empiezas a tropezar con el balón por cansancio, haz una pausa de 1 a 2 minutos extra o corta la serie. En el fútbol vale más un golpeo limpio que diez patadas cansadas.' },
+      { num: '03', title: 'Alterna Semana A y Semana B continuamente', body: 'Cambiar de estímulos cada semana (visión con tenis vs. números, bicicletas vs. circuito técnico, bloque de tiro A vs. B) evita el estancamiento, mantiene alta tu motivación y entrena los 9 aspectos sin caer en la monotonía.' },
+      { num: '04', title: 'Respeta el pico del sábado y el descanso', body: 'El viernes es únicamente de activación neuromuscular (máximo 15–25 min) para llegar con chispa, nunca cansado. El domingo prioriza 7–8 horas de sueño, buena hidratación y descanso mental para reiniciar fuerte el lunes.' },
+      { num: '05', title: 'Progresión semanal en Fuerza (+1 rep o bajada 3s)', body: 'Cuando logres completar todas las series de dominadas o lagartijas con buena técnica y sin llegar al fallo, sube 1 repetición a la semana o realiza la fase de bajada más lenta (3 segundos). Así se construye fuerza y músculo real.' },
+      { num: '06', title: 'Abdomen fuerte > miles de repeticiones', body: 'En lugar de hacer cientos de abdominales rápidos que cargan el cuello, prioriza planchas, elevaciones colgado, hollow body y dead bug. Generan mucha más tensión real, protegen tu espalda y te dan estabilidad en los choques.' },
+      { num: '07', title: 'Pliometría máx. 1 vez/semana, calzado adecuado y nutrición', body: 'Por su alto impacto articular, haz la pliometría máximo 1 vez por semana tras 15 min de calentamiento y usando tenis para correr si entrenas sobre cemento (cayendo siempre sobre el metatarso). Combina el entrenamiento con suficiente proteína, hidratación y 7–8 h de sueño para que la definición se note físicamente.' }
+    ];
+
+    const DEFAULT_HABITS = [
+      { id: 'h-leer', name: 'Leer', category: 'Mente' },
+      { id: 'h-prog', name: 'Aprender programación', category: 'Crecimiento' },
+      { id: 'h-ingles', name: 'Aprender inglés', category: 'Crecimiento' },
+      { id: 'h-ajedrez', name: 'Aprender ajedrez', category: 'Mente' },
+      { id: 'h-ejercicio', name: 'Hacer ejercicio', category: 'Salud' },
+      { id: 'h-dulces', name: 'Evitar dulces', category: 'Nutrición' },
+      { id: 'h-refrescos', name: 'Evitar refrescos', category: 'Nutrición' },
+      { id: 'h-casa', name: 'Ayudar en casa', category: 'Disciplina' },
+      { id: 'h-planear', name: 'Planear día', category: 'Disciplina' },
+      { id: 'h-fria', name: 'Baño de agua fría', category: 'Disciplina' },
+      { id: 'h-dormir', name: 'Dormir 7 a 8 horas', category: 'Salud' }
+    ];
+
+    const CATEGORY_BADGES = {
+      Salud: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+      Nutrición: 'text-lime-400 bg-lime-500/10 border-lime-500/20',
+      Crecimiento: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
+      Mente: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
+      Disciplina: 'text-zinc-300 bg-zinc-500/15 border-zinc-500/25'
+    };
+
+    // =========================================================================
+    // 2. ESTADO GLOBAL Y PERSISTENCIA (localStorage + Migración)
+    // =========================================================================
+    const STORAGE_KEY = 'rendimiento_habitos_jesus_v3';
+    const nowInit = new Date();
+
+    let state = {
+      section: 'entrenamiento', // 'entrenamiento' | 'habitos' | 'biblioteca' | 'reglas'
+      activePlan: 'futbol',     // 'futbol' | 'fuerza'
+      week: 'A',
+      selectedDayId: 'lunes',
+      libraryFilter: 'all',
+      checked: {},              // { [exerciseId]: true }
+      habits: [...DEFAULT_HABITS],
+      habitLogs: {},            // { "YYYY-MM-DD": { [habitId]: true } }
+      dailyNotes: {},           // { "YYYY-MM-DD": "texto" }
+      habitViewYear: nowInit.getFullYear(),
+      habitViewMonth: nowInit.getMonth() // 0-11
+    };
+
+    function loadState() {
+      try {
+        const savedV3 = localStorage.getItem(STORAGE_KEY);
+        if (savedV3) {
+          const parsed = JSON.parse(savedV3);
+          state = { ...state, ...parsed };
+          if (!Array.isArray(state.habits) || state.habits.length === 0) {
+            state.habits = [...DEFAULT_HABITS];
+          }
+          return;
+        }
+        // Migración desde v2 / v1 si existe
+        const legacy = localStorage.getItem('microciclo_pro_jesus_v2') || localStorage.getItem('microciclo_pro_jesus_v1');
+        if (legacy) {
+          const parsed = JSON.parse(legacy);
+          state.activePlan = parsed.activePlan || 'futbol';
+          state.week = parsed.week || 'A';
+          state.selectedDayId = parsed.selectedDayId || 'lunes';
+          state.checked = parsed.checked || {};
+          saveState();
+        }
+      } catch (e) {
+        console.warn('Error cargando estado:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Error guardando estado:', e);
+      }
+    }
+
+    function formatDateKey(year, monthIdx, day) {
+      return `${year}-${String(monthIdx + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    }
+
+    function getTodayKey() {
+      const d = new Date();
+      return formatDateKey(d.getFullYear(), d.getMonth(), d.getDate());
+    }
+
+    // =========================================================================
+    // 3. NAVEGACIÓN PRINCIPAL
+    // =========================================================================
+    const SECTION_META = {
+      entrenamiento: { title: 'Entrenamiento', sub: 'Microciclo semanal • Plan de Jesús' },
+      habitos: { title: 'Tracker de Hábitos', sub: 'Constancia diaria, matriz mensual y métricas' },
+      biblioteca: { title: 'Biblioteca de Videos', sub: '11 aspectos clave con enlaces directos' },
+      reglas: { title: 'Reglas del Entrenador', sub: 'Principios de carga, progresión y descanso' }
+    };
+
+    function setMainSection(sec) {
+      state.section = sec;
+      saveState();
+      renderNavigation();
+      if (sec === 'entrenamiento') {
+        setTimeout(() => updatePerfChart(), 30);
+      } else if (sec === 'habitos') {
+        renderHabitsSection();
+      }
+    }
+
+    function renderNavigation() {
+      const secs = ['entrenamiento', 'habitos', 'biblioteca', 'reglas'];
+      secs.forEach((s) => {
+        const active = state.section === s;
+        document.getElementById(`section-${s}`).classList.toggle('hidden', !active);
+
+        const deskBtn = document.getElementById(`nav-desk-${s}`);
+        const mobBtn = document.getElementById(`nav-mob-${s}`);
+        const activeAccent = s === 'habitos' ? 'text-[#f59e0b]' : (s === 'entrenamiento' && state.activePlan === 'fuerza' ? 'text-[#3b82f6]' : 'text-[#22c55e]');
+
+        deskBtn.className = `w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-left ${
+          active ? `bg-[#16161a] ${activeAccent} hairline` : 'text-[#a1a1aa] hover:text-[#f4f4f5] hover:bg-[#16161a]/60'
+        }`;
+        mobBtn.className = `flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors ${
+          active ? activeAccent : 'text-[#71717a]'
+        }`;
+      });
+
+      const meta = SECTION_META[state.section];
+      document.getElementById('pageHeaderTitle').textContent = meta.title;
+      document.getElementById('pageHeaderSubtitle').textContent = meta.sub;
+    }
+
+    // =========================================================================
+    // 4. SECCIÓN 1: ENTRENAMIENTO
+    // =========================================================================
+    function getCurrentDaysData() {
+      return state.activePlan === 'fuerza' ? FUERZA_DAYS_DATA : FUTBOL_DAYS_DATA;
+    }
+
+    function isDayCompleted(day) {
+      const exs = day.exercises(state.week);
+      return exs.length > 0 && exs.every((ex) => !!state.checked[ex.id]);
+    }
+
+    function getWeeklyStats() {
+      const trainingDays = getCurrentDaysData().filter((d) => d.isTrainingDay);
+      let completedDays = 0, totalExercises = 0, checkedExercises = 0;
+      trainingDays.forEach((day) => {
+        const exs = day.exercises(state.week);
+        totalExercises += exs.length;
+        const done = exs.filter((ex) => !!state.checked[ex.id]).length;
+        checkedExercises += done;
+        if (exs.length > 0 && done === exs.length) completedDays++;
+      });
+      const pct = totalExercises > 0 ? Math.round((checkedExercises / totalExercises) * 100) : 0;
+      return { completedDays, totalExercises, checkedExercises, pct };
+    }
+
+    function setPlan(plan) {
+      if (state.activePlan === plan) return;
+      state.activePlan = plan;
+      saveState();
+      renderTrainingAll();
+      renderNavigation();
+      showToast(plan === 'fuerza' ? 'Plan Fuerza, Pliometría y Agilidad' : 'Plan Fútbol (Técnica y Táctica)');
+    }
+
+    function setWeek(week) {
+      state.week = week;
+      saveState();
+      renderTrainingAll();
+      showToast(`Semana ${week} activada`);
+    }
+
+    function selectDay(dayId) {
+      state.selectedDayId = dayId;
+      saveState();
+      renderDayPills();
+      renderDayDetail();
+      updatePerfChart();
+    }
+
+    function toggleExercise(exId) {
+      if (state.checked[exId]) delete state.checked[exId];
+      else state.checked[exId] = true;
+      saveState();
+      renderTrainingAll();
+    }
+
+    function toggleDayComplete(dayId) {
+      const day = getCurrentDaysData().find((d) => d.id === dayId);
+      if (!day) return;
+      const exs = day.exercises(state.week);
+      const alreadyDone = isDayCompleted(day);
+      exs.forEach((ex) => {
+        if (alreadyDone) delete state.checked[ex.id];
+        else state.checked[ex.id] = true;
+      });
+      saveState();
+      renderTrainingAll();
+      if (!alreadyDone) showToast(`${day.name} completado`);
+    }
+
+    function openResetModal() {
+      const name = state.activePlan === 'fuerza' ? 'Plan Fuerza, Pliometría y Agilidad' : 'Plan Fútbol';
+      document.getElementById('resetModalText').textContent = `Se desmarcarán todos los ejercicios y días completados de "${name}".`;
+      document.getElementById('resetModal').classList.replace('hidden', 'flex');
+    }
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.replace('flex', 'hidden');
+    }
+    function confirmResetWeek() {
+      const days = getCurrentDaysData();
+      ['A', 'B'].forEach((wk) => days.forEach((d) => d.exercises(wk).forEach((ex) => delete state.checked[ex.id])));
+      saveState();
+      closeResetModal();
+      renderTrainingAll();
+      showToast('Semana reiniciada');
+    }
+
+    function renderTrainingControls() {
+      const isFuerza = state.activePlan === 'fuerza';
+      const btnFut = document.getElementById('btnPlanFutbol');
+      const btnFue = document.getElementById('btnPlanFuerza');
+
+      btnFut.className = `px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-2 ${
+        !isFuerza ? 'bg-[#16161a] text-[#22c55e] hairline' : 'text-[#a1a1aa] hover:text-[#f4f4f5]'
+      }`;
+      btnFue.className = `px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-2 ${
+        isFuerza ? 'bg-[#16161a] text-[#3b82f6] hairline' : 'text-[#a1a1aa] hover:text-[#f4f4f5]'
+      }`;
+
+      document.getElementById('weekSelectorGroup').classList.toggle('hidden', isFuerza);
+      const prog = document.getElementById('progressiveBadge');
+      prog.classList.toggle('hidden', !isFuerza);
+      prog.classList.toggle('inline-flex', isFuerza);
+
+      const btnA = document.getElementById('btnWeekA');
+      const btnB = document.getElementById('btnWeekB');
+      btnA.className = `px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${state.week === 'A' ? 'bg-[#22c55e] text-[#09090b]' : 'text-[#a1a1aa] hover:text-[#f4f4f5]'}`;
+      btnB.className = `px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${state.week === 'B' ? 'bg-[#22c55e] text-[#09090b]' : 'text-[#a1a1aa] hover:text-[#f4f4f5]'}`;
+
+      document.getElementById('trainingPlanHeading').textContent = isFuerza
+        ? 'Plan Fuerza, Pliometría y Agilidad'
+        : 'Plan Fútbol (Técnica y Táctica)';
+      document.getElementById('chartTitle').textContent = isFuerza
+        ? 'Pico de Rendimiento en la Semana (Fuerza y Pliometría)'
+        : 'Pico de Rendimiento en la Semana (Fútbol)';
+    }
+
+    function renderTrainingStats() {
+      const isFuerza = state.activePlan === 'fuerza';
+      const stats = getWeeklyStats();
+      const accentColor = isFuerza ? '#3b82f6' : '#22c55e';
+
+      const daysEl = document.getElementById('statDaysCompleted');
+      daysEl.textContent = stats.completedDays;
+      daysEl.style.color = accentColor;
+
+      document.getElementById('statExercisesPct').textContent = `${stats.pct}%`;
+      document.getElementById('progressWeekLabel').textContent = isFuerza
+        ? 'Plan Fuerza • Progresivo'
+        : `Plan Fútbol • Semana ${state.week}`;
+
+      const countEl = document.getElementById('progressCountLabel');
+      countEl.textContent = `${stats.checkedExercises} / ${stats.totalExercises} bloques`;
+      countEl.style.color = accentColor;
+
+      const bar = document.getElementById('weeklyProgressBar');
+      bar.style.width = `${stats.pct}%`;
+      bar.style.backgroundColor = accentColor;
+
+      document.getElementById('weekRotationHint').textContent = isFuerza ? 'Progresión +1 rep/sem' : 'Rotación Semana A/B';
+      document.getElementById('sidebarWeekStatus').textContent = `${stats.pct}%`;
+      document.getElementById('sidebarWeekStatus').style.color = accentColor;
+    }
+
+    function renderDayPills() {
+      const isFuerza = state.activePlan === 'fuerza';
+      const accentBorder = isFuerza ? 'border-[#3b82f6]' : 'border-[#22c55e]';
+      const accentBg = isFuerza ? 'bg-[#3b82f6]' : 'bg-[#22c55e]';
+      const days = getCurrentDaysData();
+
+      document.getElementById('dayPillsContainer').innerHTML = days.map((day) => {
+        const selected = day.id === state.selectedDayId;
+        const completed = isDayCompleted(day);
+        return `
+          <button onclick="selectDay('${day.id}')" class="text-left p-3 rounded-xl border transition-colors ${
+            selected ? `bg-[#16161a] ${accentBorder}` : 'bg-[#111114] border-[#27272a] hover:bg-[#16161a]/70'
+          }">
+            <div class="flex items-center justify-between gap-1 mb-1.5">
+              <span class="text-xs font-bold ${selected ? 'text-[#f4f4f5]' : 'text-[#d4d4d8]'}">${day.name}</span>
+              ${
+                completed
+                  ? `<span class="w-4 h-4 rounded-full ${accentBg} text-[#09090b] flex items-center justify-center">
+                       <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                     </span>`
+                  : `<span class="font-mono text-[11px] text-[#71717a] tabular-nums">${day.level}/10</span>`
+              }
+            </div>
+            <span class="inline-block text-[10px] font-semibold px-2 py-0.5 rounded border ${day.badgeClass}">${day.tag}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderDayDetail() {
+      const isFuerza = state.activePlan === 'fuerza';
+      const accentHex = isFuerza ? '#3b82f6' : '#22c55e';
+      const days = getCurrentDaysData();
+      const day = days.find((d) => d.id === state.selectedDayId) || days[0];
+      const exercises = day.exercises(state.week);
+      const completed = isDayCompleted(day);
+
+      document.getElementById('dayDetailContainer').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 hairline-b">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded border ${day.badgeClass}">${day.tag} • Nivel ${day.level}/10</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-[#16161a] hairline text-[#a1a1aa]">${day.duration}</span>
+              ${!isFuerza && ['lunes', 'martes', 'miercoles'].includes(day.id) ? `<span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-[#22c55e]/10 border border-[#22c55e]/30 text-[#22c55e]">Semana ${state.week}</span>` : ''}
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#f4f4f5]">
+              ${day.name} <span class="text-[#71717a] font-medium text-base sm:text-lg">— ${day.intensityLabel}</span>
+            </h2>
+            <p class="text-sm text-[#a1a1aa] max-w-2xl">${day.objective}</p>
+          </div>
+
+          <button onclick="toggleDayComplete('${day.id}')" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold transition-colors ${
+            completed ? (isFuerza ? 'bg-[#3b82f6] text-white' : 'bg-[#22c55e] text-[#09090b]') : 'bg-[#16161a] hover:bg-[#1f1f25] hairline text-[#f4f4f5]'
+          }">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>${completed ? 'Día completado' : 'Marcar día completado'}</span>
+          </button>
+        </div>
+
+        <div class="space-y-3" style="--chk-color: ${accentHex}">
+          ${exercises.map((ex, idx) => {
+            const isChecked = !!state.checked[ex.id];
+            return `
+              <div class="rounded-lg border p-4 transition-colors ${isChecked ? 'bg-[#16161a]/60 border-[#27272a]' : 'bg-[#16161a] border-[#27272a] hover:border-[#3f3f46]'}">
+                <div class="flex items-start gap-3.5">
+                  <label class="relative flex items-center cursor-pointer pt-0.5 shrink-0">
+                    <input type="checkbox" class="sr-only chk-input" ${isChecked ? 'checked' : ''} onchange="toggleExercise('${ex.id}')" />
+                    <div class="chk-box w-5 h-5 rounded border border-[#52525b] bg-[#09090b] flex items-center justify-center transition-colors">
+                      <svg class="w-3.5 h-3.5 text-[#09090b] opacity-0 scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                  </label>
+                  <div class="flex-1 min-w-0 space-y-1.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color:${accentHex}">${String(idx + 1).padStart(2, '0')} • ${ex.category}</span>
+                      <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#09090b] hairline text-[#a1a1aa]">${ex.duration}</span>
+                    </div>
+                    <h3 class="text-base font-bold ${isChecked ? 'line-through text-[#71717a]' : 'text-[#f4f4f5]'}">${ex.title}</h3>
+                    <p class="text-sm text-[#a1a1aa] leading-relaxed">${ex.description}</p>
+                    ${ex.subitems ? `
+                      <ul class="pt-1 space-y-1">
+                        ${ex.subitems.map((item) => `
+                          <li class="flex items-start gap-2 text-xs sm:text-sm text-[#d4d4d8]">
+                            <span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style="background-color:${accentHex}"></span>
+                            <span>${item}</span>
+                          </li>`).join('')}
+                      </ul>` : ''}
+                    ${ex.videoUrl ? `
+                      <div class="pt-2">
+                        <a href="${ex.videoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#09090b] hover:bg-[#1f1f25] hairline text-xs font-semibold text-[#f4f4f5] transition-colors">
+                          <svg class="w-3.5 h-3.5 text-red-500 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                          <span>${ex.videoLabel || 'Ver video en YouTube'}</span>
+                        </a>
+                      </div>` : ''}
+                  </div>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+
+        <div class="rounded-lg bg-[#16161a] hairline p-4 flex items-start gap-3">
+          <div class="w-7 h-7 rounded-md bg-[#09090b] hairline flex items-center justify-center shrink-0 mt-0.5" style="color:${accentHex}">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          </div>
+          <div>
+            <p class="font-mono text-[11px] font-bold uppercase tracking-wider" style="color:${accentHex}">Tip del Entrenador</p>
+            <p class="text-sm text-[#d4d4d8] mt-0.5">${day.tip}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    let perfChart = null;
+    function initPerfChart() {
+      const ctx = document.getElementById('performanceChart').getContext('2d');
+      const days = getCurrentDaysData();
+      const isFuerza = state.activePlan === 'fuerza';
+      const lineCol = isFuerza ? '#3b82f6' : '#22c55e';
+
+      perfChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: days.map((d) => d.short),
+          datasets: [{
+            label: 'Nivel',
+            data: days.map((d) => d.level),
+            borderColor: lineCol,
+            backgroundColor: isFuerza ? 'rgba(59,130,246,0.10)' : 'rgba(34,197,94,0.10)',
+            borderWidth: 2,
+            fill: true,
+            tension: 0.28,
+            pointRadius: days.map((d) => (d.id === state.selectedDayId ? 7 : 4)),
+            pointHoverRadius: 8,
+            pointBackgroundColor: days.map((d) => d.dotColor),
+            pointBorderColor: '#09090b',
+            pointBorderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (evt, el) => {
+            if (el.length > 0) selectDay(getCurrentDaysData()[el[0].index].id);
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#111114',
+              titleColor: '#f4f4f5',
+              bodyColor: '#a1a1aa',
+              borderColor: '#27272a',
+              borderWidth: 1,
+              padding: 10,
+              displayColors: false,
+              callbacks: {
+                title: (items) => {
+                  const d = getCurrentDaysData()[items[0].dataIndex];
+                  return `${d.name} (${d.tag})`;
+                },
+                label: (item) => `Nivel físico: ${item.raw} / 10`
+              }
+            }
+          },
+          scales: {
+            y: { min: 2, max: 10.5, ticks: { stepSize: 2, color: '#71717a', font: { family: 'JetBrains Mono', size: 11 } }, grid: { color: '#27272a' } },
+            x: { ticks: { color: '#a1a1aa', font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function updatePerfChart() {
+      if (!perfChart) return;
+      const days = getCurrentDaysData();
+      const isFuerza = state.activePlan === 'fuerza';
+      perfChart.data.labels = days.map((d) => d.short);
+      perfChart.data.datasets[0].data = days.map((d) => d.level);
+      perfChart.data.datasets[0].borderColor = isFuerza ? '#3b82f6' : '#22c55e';
+      perfChart.data.datasets[0].backgroundColor = isFuerza ? 'rgba(59,130,246,0.10)' : 'rgba(34,197,94,0.10)';
+      perfChart.data.datasets[0].pointBackgroundColor = days.map((d) => d.dotColor);
+      perfChart.data.datasets[0].pointRadius = days.map((d) => (d.id === state.selectedDayId ? 7 : 4));
+      perfChart.update();
+    }
+
+    function renderTrainingAll() {
+      renderTrainingControls();
+      renderTrainingStats();
+      renderDayPills();
+      renderDayDetail();
+      updatePerfChart();
+    }
+
+    // =========================================================================
+    // 5. SECCIÓN 2: TRACKER DE HÁBITOS
+    // =========================================================================
+    const MONTH_NAMES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+
+    function getDaysInMonth(year, monthIdx) {
+      return new Date(year, monthIdx + 1, 0).getDate();
+    }
+
+    function isHabitChecked(dateKey, habitId) {
+      return !!(state.habitLogs[dateKey] && state.habitLogs[dateKey][habitId]);
+    }
+
+    function toggleHabitLog(dateKey, habitId) {
+      if (!state.habitLogs[dateKey]) state.habitLogs[dateKey] = {};
+      if (state.habitLogs[dateKey][habitId]) {
+        delete state.habitLogs[dateKey][habitId];
+      } else {
+        state.habitLogs[dateKey][habitId] = true;
+      }
+      saveState();
+      renderHabitsSection();
+    }
+
+    function changeHabitMonth(delta) {
+      const d = new Date(state.habitViewYear, state.habitViewMonth + delta, 1);
+      state.habitViewYear = d.getFullYear();
+      state.habitViewMonth = d.getMonth();
+      saveState();
+      renderHabitsSection();
+    }
+
+    function goToTodayMonth() {
+      const d = new Date();
+      state.habitViewYear = d.getFullYear();
+      state.habitViewMonth = d.getMonth();
+      saveState();
+      renderHabitsSection();
+    }
+
+    function computeHabitStreak() {
+      const totalHabits = state.habits.length;
+      if (totalHabits === 0) return 0;
+      let streak = 0;
+      const cursor = new Date();
+      // Check today; if today is < 70%, start checking from yesterday
+      const todayKey = formatDateKey(cursor.getFullYear(), cursor.getMonth(), cursor.getDate());
+      const todayDone = state.habits.filter((h) => isHabitChecked(todayKey, h.id)).length;
+      if (todayDone / totalHabits < 0.7) {
+        cursor.setDate(cursor.getDate() - 1);
+      }
+      for (let i = 0; i < 365; i++) {
+        const key = formatDateKey(cursor.getFullYear(), cursor.getMonth(), cursor.getDate());
+        const done = state.habits.filter((h) => isHabitChecked(key, h.id)).length;
+        if (done / totalHabits >= 0.7) {
+          streak++;
+          cursor.setDate(cursor.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    let pendingDeleteHabitId = null;
+    function openAddHabitModal() {
+      document.getElementById('newHabitName').value = '';
+      document.getElementById('addHabitModal').classList.replace('hidden', 'flex');
+      setTimeout(() => document.getElementById('newHabitName').focus(), 50);
+    }
+    function closeAddHabitModal() {
+      document.getElementById('addHabitModal').classList.replace('flex', 'hidden');
+    }
+    function confirmAddHabit() {
+      const name = document.getElementById('newHabitName').value.trim();
+      const category = document.getElementById('newHabitCategory').value;
+      if (!name) {
+        showToast('Escribe un nombre para el hábito');
+        return;
+      }
+      const id = 'h-' + Date.now().toString(36);
+      state.habits.push({ id, name, category });
+      saveState();
+      closeAddHabitModal();
+      renderHabitsSection();
+      showToast(`Hábito "${name}" añadido`);
+    }
+
+    function openDeleteHabitModal(habitId) {
+      const h = state.habits.find((x) => x.id === habitId);
+      if (!h) return;
+      pendingDeleteHabitId = habitId;
+      document.getElementById('deleteHabitText').textContent = `¿Seguro que deseas eliminar "${h.name}"? Los demás hábitos conservarán su historial.`;
+      document.getElementById('deleteHabitModal').classList.replace('hidden', 'flex');
+    }
+    function closeDeleteHabitModal() {
+      pendingDeleteHabitId = null;
+      document.getElementById('deleteHabitModal').classList.replace('flex', 'hidden');
+    }
+    function confirmDeleteHabit() {
+      if (!pendingDeleteHabitId) return;
+      state.habits = state.habits.filter((h) => h.id !== pendingDeleteHabitId);
+      saveState();
+      closeDeleteHabitModal();
+      renderHabitsSection();
+      showToast('Hábito eliminado');
+    }
+
+    let habitDailyChart = null;
+    let habitRankingChart = null;
+
+    function renderHabitsSection() {
+      const year = state.habitViewYear;
+      const month = state.habitViewMonth;
+      const daysInMonth = getDaysInMonth(year, month);
+      const todayKey = getTodayKey();
+      const totalHabits = state.habits.length;
+
+      document.getElementById('habitMonthLabel').textContent = `${MONTH_NAMES[month]} ${year}`;
+
+      // Calcular métricas del mes
+      let totalChecksMonth = 0;
+      const dailyPcts = [];
+      const habitTotals = state.habits.map((h) => ({ ...h, count: 0, pct: 0 }));
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = formatDateKey(year, month, d);
+        let dayCount = 0;
+        habitTotals.forEach((h) => {
+          if (isHabitChecked(key, h.id)) {
+            dayCount++;
+            h.count++;
+            totalChecksMonth++;
+          }
+        });
+        dailyPcts.push(totalHabits > 0 ? Math.round((dayCount / totalHabits) * 100) : 0);
+      }
+
+      habitTotals.forEach((h) => {
+        h.pct = daysInMonth > 0 ? Math.round((h.count / daysInMonth) * 100) : 0;
+      });
+
+      const possibleMonth = daysInMonth * totalHabits;
+      const monthPct = possibleMonth > 0 ? Math.round((totalChecksMonth / possibleMonth) * 100) : 0;
+
+      // KPIs
+      document.getElementById('kpiHabitMonthPct').textContent = `${monthPct}%`;
+      document.getElementById('kpiHabitMonthSub').textContent = `${totalChecksMonth} de ${possibleMonth} checks`;
+      document.getElementById('kpiHabitStreak').textContent = computeHabitStreak();
+
+      const todayDone = state.habits.filter((h) => isHabitChecked(todayKey, h.id)).length;
+      const todayPct = totalHabits > 0 ? Math.round((todayDone / totalHabits) * 100) : 0;
+      document.getElementById('kpiHabitToday').textContent = `${todayDone} / ${totalHabits}`;
+      document.getElementById('sidebarHabitsToday').textContent = `${todayDone} / ${totalHabits}`;
+      const todayDateObj = new Date();
+      const formattedToday = todayDateObj.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+      document.getElementById('kpiHabitTodayDate').textContent = formattedToday;
+      document.getElementById('todayFullDateLabel').textContent = formattedToday;
+
+      const sortedHabits = [...habitTotals].sort((a, b) => b.pct - a.pct);
+      const best = sortedHabits[0];
+      document.getElementById('kpiHabitBest').textContent = best && best.count > 0 ? best.name : 'Sin registros aún';
+      document.getElementById('kpiHabitBestPct').textContent = best && best.count > 0 ? `${best.pct}% (${best.count}/${daysInMonth} días)` : '0%';
+
+      // Checklist de Hoy
+      document.getElementById('todayProgressPct').textContent = `${todayPct}%`;
+      document.getElementById('todayProgressBar').style.width = `${todayPct}%`;
+
+      document.getElementById('todayHabitsList').innerHTML = state.habits.map((h) => {
+        const checked = isHabitChecked(todayKey, h.id);
+        const catCls = CATEGORY_BADGES[h.category] || CATEGORY_BADGES.Disciplina;
+        return `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-lg border transition-colors ${
+            checked ? 'bg-[#16161a] border-[#f59e0b]/40' : 'bg-[#16161a]/60 border-[#27272a] hover:border-[#3f3f46]'
+          }" style="--chk-color:#f59e0b">
+            <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" class="sr-only chk-input" ${checked ? 'checked' : ''} onchange="toggleHabitLog('${todayKey}', '${h.id}')" />
+              <div class="chk-box w-5 h-5 rounded border border-[#52525b] bg-[#09090b] flex items-center justify-center shrink-0 transition-colors">
+                <svg class="w-3.5 h-3.5 text-[#09090b] opacity-0 scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <span class="text-sm font-medium truncate ${checked ? 'line-through text-[#71717a]' : 'text-[#f4f4f5]'}">${h.name}</span>
+            </label>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded border shrink-0 ${catCls}">${h.category}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Nota diaria
+      const noteEl = document.getElementById('dailyNoteInput');
+      if (document.activeElement !== noteEl) {
+        noteEl.value = state.dailyNotes[todayKey] || '';
+      }
+
+      // Matriz Mensual
+      let headHtml = `<tr>
+        <th class="sticky left-0 z-10 bg-[#16161a] px-4 py-3 text-xs font-bold text-[#a1a1aa] min-w-[190px] hairline-r">Hábito</th>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = formatDateKey(year, month, d);
+        const isToday = key === todayKey;
+        headHtml += `<th class="px-1.5 py-2.5 text-center font-mono text-[11px] font-semibold min-w-[32px] ${isToday ? 'bg-[#f59e0b]/15 text-[#f59e0b]' : 'text-[#71717a]'}">${d}</th>`;
+      }
+      headHtml += `<th class="px-3 py-3 text-right font-mono text-[11px] font-bold text-[#a1a1aa] min-w-[78px] hairline-l">Total</th></tr>`;
+      document.getElementById('habitMatrixHead').innerHTML = headHtml;
+
+      document.getElementById('habitMatrixBody').innerHTML = habitTotals.map((h) => {
+        let cells = '';
+        for (let d = 1; d <= daysInMonth; d++) {
+          const key = formatDateKey(year, month, d);
+          const checked = isHabitChecked(key, h.id);
+          const isToday = key === todayKey;
+          cells += `
+            <td class="p-1 text-center ${isToday ? 'bg-[#f59e0b]/5' : ''}">
+              <button onclick="toggleHabitLog('${key}', '${h.id}')" class="w-6 h-6 rounded flex items-center justify-center mx-auto transition-colors ${
+                checked ? 'bg-[#f59e0b] text-[#09090b]' : 'bg-[#16161a] hover:bg-[#27272a] border border-[#27272a]'
+              }" aria-label="${h.name} día ${d}">
+                ${checked ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.75" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+              </button>
+            </td>`;
+        }
+        return `
+          <tr class="hover:bg-[#16161a]/40 transition-colors">
+            <td class="sticky left-0 z-10 bg-[#111114] px-4 py-2.5 hairline-r">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[#f4f4f5] truncate max-w-[140px]" title="${h.name}">${h.name}</span>
+                <button onclick="openDeleteHabitModal('${h.id}')" class="text-[#52525b] hover:text-red-400 p-1 rounded transition-colors shrink-0" title="Eliminar hábito">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+                </button>
+              </div>
+            </td>
+            ${cells}
+            <td class="px-3 py-2.5 text-right font-mono text-xs tabular-nums hairline-l">
+              <span class="text-[#f4f4f5] font-semibold">${h.count}</span>
+              <span class="text-[#71717a] text-[10px] ml-1">(${h.pct}%)</span>
+            </td>
+          </tr>`;
+      }).join('');
+
+      // Gráficos de Hábitos
+      renderHabitCharts(daysInMonth, dailyPcts, sortedHabits);
+    }
+
+    function renderHabitCharts(daysInMonth, dailyPcts, sortedHabits) {
+      const labelsDays = Array.from({ length: daysInMonth }, (_, i) => String(i + 1));
+
+      if (habitDailyChart) habitDailyChart.destroy();
+      const ctx1 = document.getElementById('habitDailyChart').getContext('2d');
+      habitDailyChart = new Chart(ctx1, {
+        type: 'line',
+        data: {
+          labels: labelsDays,
+          datasets: [{
+            label: 'Cumplimiento %',
+            data: dailyPcts,
+            borderColor: '#f59e0b',
+            backgroundColor: 'rgba(245, 158, 11, 0.12)',
+            borderWidth: 2,
+            fill: true,
+            tension: 0.25,
+            pointRadius: 2.5,
+            pointHoverRadius: 6,
+            pointBackgroundColor: '#f59e0b'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { backgroundColor: '#111114', borderColor: '#27272a', borderWidth: 1, callbacks: { label: (i) => `${i.raw}% completado` } }
+          },
+          scales: {
+            y: { min: 0, max: 100, ticks: { stepSize: 25, color: '#71717a', font: { family: 'JetBrains Mono', size: 10 }, callback: (v) => v + '%' }, grid: { color: '#27272a' } },
+            x: { ticks: { color: '#71717a', font: { family: 'JetBrains Mono', size: 10 }, maxTicksLimit: 15 }, grid: { display: false } }
+          }
+        }
+      });
+
+      if (habitRankingChart) habitRankingChart.destroy();
+      const ctx2 = document.getElementById('habitRankingChart').getContext('2d');
+      habitRankingChart = new Chart(ctx2, {
+        type: 'bar',
+        data: {
+          labels: sortedHabits.map((h) => h.name),
+          datasets: [{
+            label: 'Cumplimiento mensual %',
+            data: sortedHabits.map((h) => h.pct),
+            backgroundColor: '#f59e0b',
+            borderRadius: 4,
+            barThickness: 12
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { backgroundColor: '#111114', borderColor: '#27272a', borderWidth: 1, callbacks: { label: (i) => `${i.raw}% del mes` } }
+          },
+          scales: {
+            x: { min: 0, max: 100, ticks: { stepSize: 25, color: '#71717a', font: { family: 'JetBrains Mono', size: 10 }, callback: (v) => v + '%' }, grid: { color: '#27272a' } },
+            y: { ticks: { color: '#d4d4d8', font: { family: 'Plus Jakarta Sans', size: 11 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. SECCIÓN 3 Y 4: BIBLIOTECA Y REGLAS
+    // =========================================================================
+    function setLibraryFilter(filter) {
+      state.libraryFilter = filter;
+      saveState();
+      renderLibrary();
+    }
+
+    function renderLibrary() {
+      ['all', 'futbol', 'fisico'].forEach((f) => {
+        const btn = document.getElementById(`lib-filter-${f}`);
+        const active = state.libraryFilter === f;
+        btn.className = `px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+          active ? (f === 'fisico' ? 'bg-[#3b82f6] text-white' : 'bg-[#22c55e] text-[#09090b]') : 'text-[#a1a1aa] hover:text-[#f4f4f5]'
+        }`;
+      });
+
+      const filtered = LIBRARY_DATA.map((item, idx) => ({ ...item, num: idx + 1 })).filter((item) =>
+        state.libraryFilter === 'all' ? true : item.group === state.libraryFilter
+      );
+
+      document.getElementById('libraryGrid').innerHTML = filtered.map((item) => `
+        <div class="bg-[#111114] hairline rounded-xl p-5 flex flex-col justify-between gap-4 hover:border-[#3f3f46] transition-colors">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs text-[#71717a]">${String(item.num).padStart(2, '0')}</span>
+              <span class="font-mono text-[11px] font-medium px-2 py-0.5 rounded border ${
+                item.group === 'fisico' ? 'bg-[#3b82f6]/10 text-[#60a5fa] border-[#3b82f6]/25' : 'bg-[#22c55e]/10 text-[#22c55e] border-[#22c55e]/25'
+              }">${item.freq}</span>
+            </div>
+            <h3 class="text-base font-bold text-[#f4f4f5]">${item.aspect}</h3>
+            <p class="text-xs sm:text-sm text-[#a1a1aa] leading-relaxed">${item.notes}</p>
+          </div>
+          <div class="flex flex-col gap-1.5 pt-3 hairline-t">
+            ${item.links.map((l) => `
+              <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#16161a] hover:bg-[#1f1f25] hairline text-xs font-semibold text-[#f4f4f5] transition-colors">
+                <span class="truncate">${l.label}</span>
+                <svg class="w-3.5 h-3.5 shrink-0 text-red-500 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </a>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderRules() {
+      document.getElementById('rulesGrid').innerHTML = RULES_DATA.map((r, i) => `
+        <div class="bg-[#111114] hairline rounded-xl p-5 space-y-2 ${i === RULES_DATA.length - 1 ? 'md:col-span-2' : ''}">
+          <div class="flex items-baseline gap-2.5">
+            <span class="font-mono text-xs font-bold text-[#22c55e]">${r.num}</span>
+            <h3 class="text-base font-bold text-[#f4f4f5]">${r.title}</h3>
+          </div>
+          <p class="text-sm text-[#a1a1aa] leading-relaxed pl-7">${r.body}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 7. CRONÓMETRO PRO (Web Audio API)
+    // =========================================================================
+    const PRESETS = {
+      hiit25: { name: 'HIIT 25s / 15s', mode: 'hiit', work: 25, rest: 15 },
+      hiit20: { name: 'HIIT 20s / 15s', mode: 'hiit', work: 20, rest: 15 },
+      plio30: { name: 'Plio 30s / 20s', mode: 'hiit', work: 30, rest: 20 },
+      rest40: { name: 'Descanso 40s', mode: 'single', work: 40, rest: 0 },
+      rest60: { name: 'Descanso 60s', mode: 'single', work: 60, rest: 0 },
+      rest90: { name: 'Descanso 90s', mode: 'single', work: 90, rest: 0 },
+      min10: { name: 'Bloque 10 min', mode: 'single', work: 600, rest: 0 },
+      min20: { name: 'Bloque 20 min', mode: 'single', work: 1200, rest: 0 }
+    };
+
+    let timerState = { open: false, presetKey: 'hiit25', running: false, phase: 'work', remaining: 25, round: 1, sound: true, intervalId: null };
+
+    function playBeep(freq = 880, duration = 0.14) {
+      if (!timerState.sound) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function formatClock(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+
+    function toggleTimerDrawer() {
+      timerState.open = !timerState.open;
+      const d = document.getElementById('timerDrawer');
+      if (timerState.open) d.classList.remove('translate-y-6', 'opacity-0', 'pointer-events-none');
+      else d.classList.add('translate-y-6', 'opacity-0', 'pointer-events-none');
+    }
+
+    function toggleTimerSound() {
+      timerState.sound = !timerState.sound;
+      document.getElementById('btnTimerSound').textContent = timerState.sound ? 'Sonido: ON' : 'Sonido: OFF';
+    }
+
+    function selectPreset(key) {
+      pauseTimer();
+      timerState.presetKey = key;
+      timerState.phase = 'work';
+      timerState.round = 1;
+      timerState.remaining = PRESETS[key].work;
+      renderTimer();
+    }
+
+    function startTimer() {
+      if (timerState.running) return;
+      timerState.running = true;
+      playBeep(700, 0.1);
+      renderTimer();
+      timerState.intervalId = setInterval(() => {
+        if (timerState.remaining > 1) {
+          timerState.remaining--;
+          if (timerState.remaining <= 3) playBeep(520, 0.07);
+        } else {
+          const p = PRESETS[timerState.presetKey];
+          if (p.mode === 'hiit') {
+            if (timerState.phase === 'work') {
+              timerState.phase = 'rest';
+              timerState.remaining = p.rest;
+              playBeep(440, 0.22);
+            } else {
+              timerState.phase = 'work';
+              timerState.round++;
+              timerState.remaining = p.work;
+              playBeep(920, 0.22);
+            }
+          } else {
+            timerState.remaining = 0;
+            pauseTimer();
+            playBeep(1040, 0.35);
+            showToast('Tiempo completado');
+          }
+        }
+        renderTimer();
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      timerState.running = false;
+      if (timerState.intervalId) { clearInterval(timerState.intervalId); timerState.intervalId = null; }
+      renderTimer();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerState.phase = 'work';
+      timerState.round = 1;
+      timerState.remaining = PRESETS[timerState.presetKey].work;
+      renderTimer();
+    }
+
+    function renderTimer() {
+      const p = PRESETS[timerState.presetKey];
+      document.getElementById('timerClock').textContent = formatClock(timerState.remaining);
+      document.getElementById('headerTimerText').textContent = timerState.running ? formatClock(timerState.remaining) : 'Cronómetro';
+
+      const phaseEl = document.getElementById('timerPhaseLabel');
+      if (!timerState.running && timerState.remaining === p.work && timerState.round === 1) {
+        phaseEl.textContent = 'LISTO';
+        phaseEl.className = 'font-mono text-[11px] font-bold uppercase tracking-widest text-[#22c55e] mb-1';
+      } else if (timerState.phase === 'work') {
+        phaseEl.textContent = p.mode === 'hiit' ? 'TRABAJO' : 'EN CURSO';
+        phaseEl.className = 'font-mono text-[11px] font-bold uppercase tracking-widest text-[#22c55e] mb-1';
+      } else {
+        phaseEl.textContent = 'DESCANSO';
+        phaseEl.className = 'font-mono text-[11px] font-bold uppercase tracking-widest text-[#f59e0b] mb-1';
+      }
+
+      document.getElementById('timerRoundLabel').textContent = p.mode === 'hiit' ? `${p.name} • Ronda ${timerState.round}` : `Preset: ${p.name}`;
+      document.getElementById('timerStatusDot').className = `w-2 h-2 rounded-full ${timerState.running ? 'bg-[#22c55e]' : 'bg-[#52525b]'}`;
+    }
+
+    // =========================================================================
+    // 8. RESPALDO JSON (EXPORTAR / IMPORTAR) Y UTILIDADES
+    // =========================================================================
+    function openBackupModal() { document.getElementById('backupModal').classList.replace('hidden', 'flex'); }
+    function closeBackupModal() { document.getElementById('backupModal').classList.replace('flex', 'hidden'); }
+
+    function exportDataJSON() {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `rendimiento-habitos-jesus-${getTodayKey()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Respaldo JSON descargado');
+      } catch (e) {
+        showToast('Error al exportar datos');
+      }
+    }
+
+    function importDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (typeof parsed !== 'object' || !parsed) throw new Error('Formato inválido');
+          state = { ...state, ...parsed };
+          saveState();
+          closeBackupModal();
+          renderNavigation();
+          renderTrainingAll();
+          renderHabitsSection();
+          renderLibrary();
+          showToast('Datos restaurados correctamente');
+        } catch (err) {
+          showToast('Archivo JSON no válido');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('translate-x-[130%]', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => t.classList.add('translate-x-[130%]', 'opacity-0'), 2200);
+    }
+
+    // =========================================================================
+    // 9. INICIALIZACIÓN
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderRules();
+      renderLibrary();
+      initPerfChart();
+      renderTrainingAll();
+      renderHabitsSection();
+      renderNavigation();
+      renderTimer();
+
+      // Guardado automático de la nota del día
+      const noteInput = document.getElementById('dailyNoteInput');
+      noteInput.addEventListener('input', () => {
+        state.dailyNotes[getTodayKey()] = noteInput.value;
+        saveState();
+      });
+
+      // Enter para guardar nuevo hábito
+      document.getElementById('newHabitName').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') confirmAddHabit();
+      });
+    });
+  </script>
+</body>
+</html>
