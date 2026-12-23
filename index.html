@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<link rel="manifest" href="manifest.json" />
-<link rel="icon" type="image/png" href="icon.png" />
-<link rel="apple-touch-icon" href="icon.png" />
-<meta name="theme-color" content="#09090b" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Rendimiento &amp; Hábitos — Jesús</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -532,6 +532,15 @@
     </div>
   </div>
 
+  <!-- BOTÓN FLOTANTE (FAB) CRONÓMETRO PRO -->
+  <button onclick="toggleTimerDrawer()" id="timerFab" class="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-30 w-12 h-12 rounded-xl bg-[#16161a] hover:bg-[#1f1f25] hairline text-[#22c55e] shadow-xl shadow-black/50 flex items-center justify-center transition-colors" aria-label="Abrir Cronómetro Pro" title="Cronómetro Pro">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+      <circle cx="12" cy="13" r="8"></circle>
+      <polyline points="12 9 12 13 15 15"></polyline>
+      <line x1="9" y1="2" x2="15" y2="2"></line>
+    </svg>
+  </button>
+
   <!-- MODAL: REINICIAR SEMANA -->
   <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
     <div class="bg-[#111114] hairline rounded-xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
@@ -625,64 +634,69 @@
     // =========================================================================
     const FUTBOL_DAYS_DATA = [
       {
-        id: 'lunes', short: 'Lun', name: 'Lunes', tag: 'Recuperación', intensityLabel: 'Intensidad baja', duration: '~40 min', level: 3, isTrainingDay: true,
+        id: 'lunes', short: 'Lun', name: 'Lunes', tag: 'Recuperación', intensityLabel: 'Intensidad baja', duration: '~45 min', level: 3, isTrainingDay: true,
         badgeClass: 'bg-sky-500/10 text-sky-400 border-sky-500/25', dotColor: '#38bdf8',
-        objective: 'Soltar piernas del fin de semana, recuperar rango articular y sumar toques sin fatiga.',
-        tip: 'Prioriza la fluidez y la buena respiración. Hoy no buscamos cansancio, sino activar articulaciones y sumar toques limpios.',
+        objective: 'Soltar piernas del fin de semana, activar el cuerpo y sumar toques sin fatiga, cerrando con movilidad.',
+        tip: 'Empieza activando suavemente con el calentamiento dinámico y deja la movilidad completa para el final de la sesión.',
         exercises: (week) => [
           {
-            id: 'lun-movilidad', title: 'Movilidad completa (NicFut)', duration: '10 min', category: 'Movilidad',
-            description: '12 ejercicios guiados: cadera, psoas, rotaciones, paloma, aductores, isquiotibiales, espalda, tobillo y sentadilla profunda.',
-            videoUrl: 'https://www.youtube.com/watch?v=6E21CZNEkWw', videoLabel: 'Ver rutina de Movilidad'
+            id: 'lun-calentamiento', phase: 'warmup', title: 'Calentamiento dinámico inicial', duration: '5–8 min', category: 'Calentamiento',
+            description: 'Trote muy suave, círculos articulares (tobillos, rodillas, cadera) y estiramientos dinámicos ligeros para activar el cuerpo antes de tocar balón.',
+            videoUrl: null
           },
           {
-            id: 'lun-control', title: 'Control aéreo contra pared', duration: '10 min', category: 'Control de balón',
+            id: 'lun-control', phase: 'main', title: 'Control aéreo contra pared', duration: '10 min', category: 'Control de balón',
             description: '3 progresiones contra pared (parte interna, muslo y parte externa, alternando ambos perfiles) a ritmo suave.',
             videoUrl: 'https://www.youtube.com/watch?v=lph25EDQc6c', videoLabel: 'Ver Short de Control Aéreo'
           },
           week === 'A'
             ? {
-                id: 'lun-vision-A', title: 'Visión periférica con pelota de tenis', duration: '10 min', category: 'Visión de juego • Semana A',
+                id: 'lun-vision-A', phase: 'main', title: 'Visión periférica con pelota de tenis', duration: '10 min', category: 'Visión de juego • Semana A',
                 description: 'De lado a lado con vista al frente, bicicleta coordinada y juego de manos con skipping (3 series x 1 min c/u).',
                 videoUrl: 'https://www.youtube.com/watch?v=WuAGRkfY8nI', videoLabel: 'Ver video Pelota de Tenis'
               }
             : {
-                id: 'lun-vision-B', title: 'Pre-scanning con números aleatorios', duration: '10 min', category: 'Visión de juego • Semana B',
+                id: 'lun-vision-B', phase: 'main', title: 'Pre-scanning con números aleatorios', duration: '10 min', category: 'Visión de juego • Semana B',
                 description: 'Ejercicios 1 y 4 a ritmo controlado: dominadas + recepción dirigida y pase raso + recepción con parte externa.',
                 videoUrl: 'https://www.youtube.com/watch?v=Mg_g3WW-CXI', videoLabel: 'Ver video Pre-Scanning'
               },
           {
-            id: 'lun-pase', title: 'Pase suave con pared', duration: '10 min', category: 'Pase',
+            id: 'lun-pase', phase: 'main', title: 'Pase suave con pared', duration: '10 min', category: 'Pase',
             description: 'Solo los 2 primeros bloques de la rutina con pared, priorizando precisión y buen perfil sobre la velocidad.',
             videoUrl: 'https://www.youtube.com/watch?v=j6o8zCMmtvQ', videoLabel: 'Ver rutina de Pase'
+          },
+          {
+            id: 'lun-movilidad', phase: 'mobility', title: 'Movilidad completa (NicFut)', duration: '10 min', category: 'Movilidad',
+            description: '12 ejercicios guiados al terminar: cadera, psoas, rotaciones, paloma, aductores, isquiotibiales, espalda, tobillo y sentadilla profunda.',
+            videoUrl: 'https://www.youtube.com/watch?v=6E21CZNEkWw', videoLabel: 'Ver rutina de Movilidad'
           }
         ]
       },
       {
-        id: 'martes', short: 'Mar', name: 'Martes', tag: 'Carga alta', intensityLabel: 'Día de Tiro y Regate', duration: '~65–70 min', level: 7, isTrainingDay: true,
+        id: 'martes', short: 'Mar', name: 'Martes', tag: 'Carga alta', intensityLabel: 'Día de Tiro y Regate', duration: '~75 min', level: 7, isTrainingDay: true,
         badgeClass: 'bg-orange-500/10 text-orange-400 border-orange-500/25', dotColor: '#f97316',
-        objective: 'Concentrar todo el trabajo de tiro con piernas frescas, junto a regate explosivo.',
+        objective: 'Concentrar todo el trabajo de tiro con piernas frescas, junto a regate explosivo y movilidad de descarga al cierre.',
         tip: 'Si tus disparos pierden fuerza o precisión por cansancio, haz una pausa de 2 minutos. En el tiro vale más un golpeo limpio que diez patadas cansadas.',
         exercises: (week) => [
           {
-            id: 'mar-calentamiento', title: 'Calentamiento dinámico', duration: '10 min', category: 'Preparación',
-            description: 'Trote suave, movilidad de cadera/isquiotibiales y 3–4 progresiones cortas (clave antes de patear fuerte).',
+            id: 'mar-calentamiento', phase: 'warmup', title: 'Calentamiento dinámico', duration: '10 min', category: 'Preparación',
+            description: 'Trote suave, movilidad dinámica de cadera/isquiotibiales, balanceos de pierna y 3–4 progresiones cortas (clave antes de patear fuerte).',
             videoUrl: null
           },
           week === 'A'
             ? {
-                id: 'mar-regate-A', title: 'Bicicletas letales HIIT', duration: '10–15 min', category: 'Regate explosivo • Semana A',
-                description: '3 series de 5 variantes explosivas (25s de trabajo / 15s de descanso). Usa el preset HIIT 25/15 del cronómetro.',
+                id: 'mar-regate-A', phase: 'main', title: 'Bicicletas letales HIIT', duration: '10–15 min', category: 'Regate explosivo • Semana A',
+                description: '3 series de 5 variantes explosivas (25s de trabajo / 15s de descanso). Usa el preset 25/15 del cronómetro.',
                 videoUrl: 'https://www.youtube.com/watch?v=DFsD7sGKk54', videoLabel: 'Ver Bicicletas HIIT'
               }
             : {
-                id: 'mar-regate-B', title: 'Técnica + Resistencia HIIT (2 bloques)', duration: '10–15 min', category: 'Regate explosivo • Semana B',
+                id: 'mar-regate-B', phase: 'main', title: 'Técnica + Resistencia HIIT (2 bloques)', duration: '10–15 min', category: 'Regate explosivo • Semana B',
                 description: 'Solo los 2 primeros bloques: ochos con externa/planta/croqueta, cambios de perfil y bicicletas (20s trabajo / 15s descanso).',
                 videoUrl: 'https://www.youtube.com/watch?v=KzkwU7_aCgk', videoLabel: 'Ver Técnica + Resistencia'
               },
           week === 'A'
             ? {
-                id: 'mar-tiro-A', title: 'Bloque único de Tiro — Precisión, perfilamiento y 1v1', duration: '40–45 min', category: 'Tiro • Semana A',
+                id: 'mar-tiro-A', phase: 'main', title: 'Bloque único de Tiro — Precisión, perfilamiento y 1v1', duration: '40–45 min', category: 'Tiro • Semana A',
                 description: 'Secuencia completa de 4 ejercicios enfocados en golpeo limpio y toma de decisión:',
                 subitems: [
                   'Ejercicio 1 (Tiro a pared): 10 min para calentar el golpeo con ambos pies.',
@@ -693,7 +707,7 @@
                 videoUrl: 'https://www.youtube.com/watch?v=4YJx-UjzgnE', videoLabel: 'Ver 7 Ejercicios de Tiro'
               }
             : {
-                id: 'mar-tiro-B', title: 'Bloque único de Tiro — Conducción, espacios reducidos e instinto', duration: '40–45 min', category: 'Tiro • Semana B',
+                id: 'mar-tiro-B', phase: 'main', title: 'Bloque único de Tiro — Conducción, espacios reducidos e instinto', duration: '40–45 min', category: 'Tiro • Semana B',
                 description: 'Secuencia completa de 4 ejercicios dinámicos a alta intensidad:',
                 subitems: [
                   'Ejercicio 1 (Tiro a pared): 8–10 min de ajuste técnico.',
@@ -702,85 +716,118 @@
                   'Ejercicio 7 (Tiro posicional sin restricciones): 12–15 min repartidos entre ambos perfiles al 100%, descansando caminando entre repeticiones.'
                 ],
                 videoUrl: 'https://www.youtube.com/watch?v=4YJx-UjzgnE', videoLabel: 'Ver 7 Ejercicios de Tiro'
-              }
+              },
+          {
+            id: 'mar-movilidad', phase: 'mobility', title: 'Movilidad y descarga final (NicFut)', duration: '10 min', category: 'Movilidad',
+            description: 'Rutina guiada de movilidad de cadera, psoas, isquiotibiales y tobillos para soltar piernas tras el golpeo fuerte.',
+            videoUrl: 'https://www.youtube.com/watch?v=6E21CZNEkWw', videoLabel: 'Ver rutina de Movilidad'
+          }
         ]
       },
       {
-        id: 'miercoles', short: 'Mié', name: 'Miércoles', tag: 'Carga alta / Pico', intensityLabel: 'Intensidad máxima', duration: '~65–75 min', level: 8, isTrainingDay: true,
+        id: 'miercoles', short: 'Mié', name: 'Miércoles', tag: 'Carga alta / Pico', intensityLabel: 'Intensidad máxima', duration: '~75 min', level: 8, isTrainingDay: true,
         badgeClass: 'bg-rose-500/10 text-rose-400 border-rose-500/25', dotColor: '#f43f5e',
-        objective: 'Construir motor aeróbico, resistencia anaeróbica y técnica bajo fatiga.',
-        tip: 'Es el día más exigente de la semana. Hidrátate bien entre bloques y mantén la cabeza arriba cuando llegue el cansancio.',
+        objective: 'Construir motor aeróbico, resistencia anaeróbica y técnica bajo fatiga, cerrando con movilidad.',
+        tip: 'Es el día más exigente de la semana. Hidrátate bien entre bloques y no te saltes la movilidad final para acelerar la recuperación.',
         exercises: (week) => [
           {
-            id: 'mie-resistencia', title: 'Resistencia completa + Circuito fuerza-cardio', duration: '45–50 min', category: 'Resistencia',
-            description: 'Calentamiento dinámico, trote aeróbico (20–25 min), 5 vueltas a media cancha con cambios de ritmo (o 30s rápido / 1 min medio), suicidios anaeróbicos en 5 conos y 3 vueltas al circuito de fuerza-cardio sin pausa (escaladoras, desplantes, toques de hombro, sentadillas y sentadillas laterales intercalados con 15s de jumping jacks o skipping).',
+            id: 'mie-calentamiento', phase: 'warmup', title: 'Calentamiento dinámico inicial', duration: '8–10 min', category: 'Calentamiento',
+            description: 'Trote suave, desplazamientos laterales, rodillas arriba, abrir/cerrar piernas y estiramientos dinámicos.',
+            videoUrl: null
+          },
+          {
+            id: 'mie-resistencia', phase: 'main', title: 'Resistencia completa + Circuito fuerza-cardio', duration: '45 min', category: 'Resistencia',
+            description: 'Trote aeróbico (20–25 min), 5 vueltas a media cancha con cambios de ritmo (o 30s rápido / 1 min medio), suicidios anaeróbicos en 5 conos y 3 vueltas al circuito de fuerza-cardio sin pausa (escaladoras, desplantes, toques de hombro, sentadillas y sentadillas laterales intercalados con 15s de jumping jacks o skipping).',
             videoUrl: 'https://www.youtube.com/watch?v=3TJ8dGnG4i4', videoLabel: 'Ver rutina de Resistencia'
           },
           week === 'A'
             ? {
-                id: 'mie-vision-A', title: 'Visión de juego bajo fatiga (Pre-scanning)', duration: '10–15 min', category: 'Visión de juego • Semana A',
+                id: 'mie-vision-A', phase: 'main', title: 'Visión de juego bajo fatiga (Pre-scanning)', duration: '10–15 min', category: 'Visión de juego • Semana A',
                 description: 'Números aleatorios: Ejercicios 2, 3 y 5 (pases de primera, pases con bote y reacción en 5 discos).',
                 videoUrl: 'https://www.youtube.com/watch?v=Mg_g3WW-CXI', videoLabel: 'Ver video Pre-Scanning'
               }
             : {
-                id: 'mie-vision-B', title: 'Visión de juego bajo fatiga (Pelota de tenis)', duration: '10–15 min', category: 'Visión de juego • Semana B',
+                id: 'mie-vision-B', phase: 'main', title: 'Visión de juego bajo fatiga (Pelota de tenis)', duration: '10–15 min', category: 'Visión de juego • Semana B',
                 description: 'Los 3 ejercicios con pelota de tenis manteniendo ritmo alto pese al cansancio.',
                 videoUrl: 'https://www.youtube.com/watch?v=WuAGRkfY8nI', videoLabel: 'Ver video Pelota de Tenis'
               },
           {
-            id: 'mie-calma', title: 'Vuelta a la calma', duration: '5–10 min', category: 'Recuperación',
-            description: 'Estiramientos suaves de tren inferior (cuádriceps, isquiotibiales, gemelos y glúteos) para acelerar la recuperación.',
-            videoUrl: null
+            id: 'mie-movilidad', phase: 'mobility', title: 'Movilidad final y vuelta a la calma (NicFut)', duration: '10 min', category: 'Movilidad',
+            description: 'Rutina guiada de movilidad de tren inferior y espalda para acelerar la recuperación tras el pico semanal.',
+            videoUrl: 'https://www.youtube.com/watch?v=6E21CZNEkWw', videoLabel: 'Ver rutina de Movilidad'
           }
         ]
       },
       {
-        id: 'jueves', short: 'Jue', name: 'Jueves', tag: 'Ajuste', intensityLabel: 'Intensidad media (sin tiro)', duration: '~55 min', level: 6, isTrainingDay: true,
+        id: 'jueves', short: 'Jue', name: 'Jueves', tag: 'Ajuste', intensityLabel: 'Intensidad media (sin tiro)', duration: '~60–65 min', level: 6, isTrainingDay: true,
         badgeClass: 'bg-amber-500/10 text-amber-400 border-amber-500/25', dotColor: '#f59e0b',
-        objective: 'Pulir precisión, perfiles, regate limpio y juego aéreo bajando el impacto físico.',
-        tip: 'Hoy dejamos descansar las piernas del golpeo fuerte. Enfócate en girar la cabeza antes de recibir y bajar tu centro de gravedad en las fintas.',
+        objective: 'Pulir pase, recepción orientada por separado, regate limpio y juego aéreo bajando el impacto físico.',
+        tip: 'Hoy dejamos descansar las piernas del golpeo fuerte. Enfócate en girar la cabeza antes de recibir y cierra con movilidad completa.',
         exercises: () => [
           {
-            id: 'jue-movilidad', title: 'Movilidad completa (NicFut)', duration: '10 min', category: 'Movilidad',
-            description: 'Rutina completa de 12 ejercicios guiados para soltar cadera, espalda y tobillos tras el pico del miércoles.',
-            videoUrl: 'https://www.youtube.com/watch?v=6E21CZNEkWw', videoLabel: 'Ver rutina de Movilidad'
+            id: 'jue-calentamiento', phase: 'warmup', title: 'Calentamiento dinámico inicial', duration: '8 min', category: 'Calentamiento',
+            description: 'Trote ligero, balanceos de pierna, activación de cadera, tobillos y desplazamientos suaves.',
+            videoUrl: null
           },
           {
-            id: 'jue-pase', title: 'Pase y Recepción orientada (4 bloques)', duration: '20 min', category: 'Pase y Orientación',
-            description: 'Rutina completa de 4 bloques con pared (pases de primera, recepción interna, arrastre con planta, recepción externa, triángulo y bote pronto). Ajuste: gira la cabeza rápidamente sobre el hombro (pre-scanning) antes de recibir cada balón.',
-            videoUrl: 'https://www.youtube.com/watch?v=j6o8zCMmtvQ', videoLabel: 'Ver rutina de Pase (20 min)'
+            id: 'jue-pase-solo', phase: 'main', title: 'Pase', duration: '10 min', category: 'Pase',
+            description: 'Bloques con pared enfocados en pases de primera entre discos, arrastre con planta y bote pronto.',
+            videoUrl: 'https://www.youtube.com/watch?v=j6o8zCMmtvQ', videoLabel: 'Ver rutina de Pase'
           },
           {
-            id: 'jue-regate', title: 'Regate técnico — Fintas estilo Messi', duration: '15 min', category: 'Regate',
+            id: 'jue-recepcion', phase: 'main', title: 'Recepción orientada', duration: '10 min', category: 'Recepción y Orientación',
+            description: 'Recepción dirigida contra pared con parte interna, parte externa y hacia afuera con triángulo, girando la cabeza sobre el hombro (pre-scanning) antes de recibir cada balón.',
+            videoUrl: 'https://www.youtube.com/watch?v=j6o8zCMmtvQ', videoLabel: 'Ver ejercicios con Pared'
+          },
+          {
+            id: 'jue-regate', phase: 'main', title: 'Regate técnico — Fintas estilo Messi', duration: '15 min', category: 'Regate',
             description: 'Finta corporal, doble finta, croqueta con amague, giro en 2 toques de espaldas y engaño abriendo el compás. Enfócate en bajar el centro de gravedad con ambos perfiles.',
             videoUrl: 'https://www.youtube.com/watch?v=R5aBgUKG1rE', videoLabel: 'Ver Fintas de Messi'
           },
           {
-            id: 'jue-cabeceo', title: 'Cabeceo completo con pared', duration: '10 min', category: 'Cabeceo',
+            id: 'jue-cabeceo', phase: 'main', title: 'Cabeceo completo con pared', duration: '10 min', category: 'Cabeceo',
             description: 'Los 5 ejercicios con pared (perfilado con torso y cuello, doble contacto amortiguar+remate, reto de 5 seguidos por perfil, salto y cabeceo aéreo, dominadas con cabeza) con pausas breves.',
             videoUrl: 'https://www.youtube.com/watch?v=FRjuXofWsnQ', videoLabel: 'Ver 5 Ejercicios de Cabeceo'
+          },
+          {
+            id: 'jue-movilidad', phase: 'mobility', title: 'Movilidad completa (NicFut)', duration: '10 min', category: 'Movilidad',
+            description: '12 ejercicios guiados al finalizar la sesión para soltar cadera, espalda y tobillos.',
+            videoUrl: 'https://www.youtube.com/watch?v=6E21CZNEkWw', videoLabel: 'Ver rutina de Movilidad'
           }
         ]
       },
       {
-        id: 'viernes', short: 'Vie', name: 'Viernes', tag: 'Activación', intensityLabel: 'Corta y explosiva', duration: '~25 min', level: 7.5, isTrainingDay: true,
+        id: 'viernes', short: 'Vie', name: 'Viernes', tag: 'Activación', intensityLabel: 'Corta y explosiva', duration: '~30 min', level: 7.5, isTrainingDay: true,
         badgeClass: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25', dotColor: '#22c55e',
-        objective: 'Despertar el sistema nervioso y sensaciones con el balón sin generar cansancio antes del sábado.',
-        tip: 'No te pases de los 25 minutos. Debes terminar sintiéndote más rápido y con ganas de jugar, nunca fatigado.',
+        objective: 'Despertar el sistema nervioso, estabilidad, reflejos y sensaciones con el balón sin generar cansancio antes del sábado.',
+        tip: 'Mantén pausas completas. Debes terminar sintiéndote rápido, estable y con ganas de jugar, nunca fatigado.',
         exercises: () => [
           {
-            id: 'vie-articulaciones', title: 'Activación articular dinámica', duration: '5 min', category: 'Activación',
-            description: 'Movilidad dinámica rápida: balanceos de pierna, apertura de cadera y activación de tobillos.', videoUrl: null
+            id: 'vie-articulaciones', phase: 'warmup', title: 'Calentamiento / Activación articular dinámica', duration: '5 min', category: 'Calentamiento',
+            description: 'Balanceos de pierna, apertura de cadera y activación de tobillos.', videoUrl: null
           },
           {
-            id: 'vie-sensibilidad', title: 'Sensibilidad con el balón', duration: '10 min', category: 'Control y Pase',
+            id: 'vie-sensibilidad', phase: 'main', title: 'Sensibilidad con el balón', duration: '10 min', category: 'Control y Pase',
             description: '5 min de control aéreo contra pared + 5 min de pase de primera a la pared con perfilamiento rápido.',
             videoUrl: 'https://www.youtube.com/watch?v=lph25EDQc6c', videoLabel: 'Ver Control Aéreo'
           },
           {
-            id: 'vie-chispa', title: 'Chispa neuromuscular', duration: '10 min', category: 'Explosividad',
+            id: 'vie-chispa', phase: 'main', title: 'Chispa neuromuscular', duration: '10 min', category: 'Explosividad',
             description: '3 series de 15s de bicicletas rápidas (45s de descanso completo) + 4 arranques cortos de 10–15 metros al 90% con 1 minuto de recuperación caminando.',
             videoUrl: 'https://www.youtube.com/watch?v=DFsD7sGKk54', videoLabel: 'Ver Bicicletas Rápidas'
+          },
+          {
+            id: 'vie-estabilidad', phase: 'main', title: 'Estabilidad', duration: '', category: 'Aspecto',
+            description: '', videoUrl: null
+          },
+          {
+            id: 'vie-reflejos', phase: 'main', title: 'Reflejos', duration: '', category: 'Aspecto',
+            description: '', videoUrl: null
+          },
+          {
+            id: 'vie-movilidad', phase: 'mobility', title: 'Movilidad final suave (NicFut)', duration: '5–10 min', category: 'Movilidad',
+            description: 'Rutina suave de movilidad al cierre sin fatigar antes del partido.',
+            videoUrl: 'https://www.youtube.com/watch?v=6E21CZNEkWw', videoLabel: 'Ver rutina de Movilidad'
           }
         ]
       },
@@ -790,8 +837,8 @@
         objective: 'Día de competencia. Llegar fresco, hidratado, con calentamiento previo y enfoque total.',
         tip: 'Confía en todo lo que entrenaste en la semana. Escanea el campo antes de recibir y disfruta el partido.',
         exercises: () => [
-          { id: 'sab-prepartido', title: 'Activación pre-partido', duration: '15 min', category: 'Pre-partido', description: 'Movilidad dinámica, toques cortos de confianza y 3 aceleraciones progresivas antes del silbatazo inicial.', videoUrl: null },
-          { id: 'sab-partido', title: 'Partido oficial / Competencia', duration: '90 min', category: 'Rendimiento Pico', description: 'Aplicar el pre-scanning, perfilamiento orientado, precisión en el pase y confianza total en el 1v1 y la definición.', videoUrl: null }
+          { id: 'sab-prepartido', phase: 'warmup', title: 'Activación pre-partido', duration: '15 min', category: 'Pre-partido', description: 'Movilidad dinámica, toques cortos de confianza y 3 aceleraciones progresivas antes del silbatazo inicial.', videoUrl: null },
+          { id: 'sab-partido', phase: 'main', title: 'Partido oficial / Competencia', duration: '90 min', category: 'Rendimiento Pico', description: 'Aplicar el pre-scanning, perfilamiento orientado, precisión en el pase y confianza total en el 1v1 y la definición.', videoUrl: null }
         ]
       },
       {
@@ -800,24 +847,25 @@
         objective: 'Recuperación física y mental para reiniciar el ciclo el lunes.',
         tip: 'El descanso también entrena. Dormir bien y comer adecuadamente reconstruye tus músculos para la siguiente semana.',
         exercises: () => [
-          { id: 'dom-descanso', title: 'Descanso activo o total', duration: 'Todo el día', category: 'Recuperación', description: 'Dormir 7–8 horas, hidratarse bien y opcionalmente realizar una caminata ligera o estiramiento suave.', videoUrl: null }
+          { id: 'dom-descanso', phase: 'mobility', title: 'Descanso activo o total', duration: 'Todo el día', category: 'Recuperación', description: 'Dormir 7–8 horas, hidratarse bien y opcionalmente realizar una caminata ligera o estiramiento suave.', videoUrl: null }
         ]
       }
     ];
 
     const FUERZA_DAYS_DATA = [
       {
-        id: 'lunes', short: 'Lun', name: 'Lunes', tag: 'Tren Superior + Core', intensityLabel: 'Intensidad media', duration: '~45 min', level: 5, isTrainingDay: true,
+        id: 'lunes', short: 'Lun', name: 'Lunes', tag: 'Tren Superior + Core', intensityLabel: 'Intensidad media', duration: '~55 min', level: 5, isTrainingDay: true,
         badgeClass: 'bg-blue-500/10 text-blue-400 border-blue-500/25', dotColor: '#3b82f6',
-        objective: 'Mientras las piernas se recuperan, construimos fuerza pura en espalda, pecho, brazos y abdomen.',
-        tip: 'Controla siempre la bajada en 2–3 segundos. Usa el preset 90s o 60s del cronómetro entre series.',
+        objective: 'Mientras las piernas se recuperan, construimos fuerza pura en espalda, pecho, brazos y abdomen, cerrando con movilidad.',
+        tip: 'Calienta bien hombros y muñecas antes de colgarte de la barra. Controla siempre la bajada en 2–3 segundos.',
         exercises: () => [
-          { id: 'f-lun-dom-pronas', title: 'Dominadas pronas en barra', duration: '4 series × 4–5 reps', category: 'Espalda y Fuerza', description: 'Técnica limpia, bajada controlada en 2–3 segundos. Descansa 90 segundos entre series.', videoUrl: null },
-          { id: 'f-lun-lag-explosivas', title: 'Lagartijas con aplauso o explosivas', duration: '3 series × 6–8 reps', category: 'Pecho Explosivo', description: 'Empuje máximo despegando las manos del suelo (o subida explosiva controlada). Descansa 90 segundos.', videoUrl: null },
-          { id: 'f-lun-lag-diamante', title: 'Lagartijas diamante', duration: '3 series × 10–12 reps', category: 'Tríceps y Pecho Interno', description: 'Manos juntas formando un diamante bajo el pecho, codos pegados al torso. Descansa 60 segundos.', videoUrl: null },
-          { id: 'f-lun-dom-supinas', title: 'Dominadas supinas (palmas hacia ti)', duration: '3 series × 4–5 reps', category: 'Bíceps y Espalda', description: 'Enfoque directo en bíceps con recorrido completo y bajada controlada. Descansa 90 segundos.', videoUrl: null },
+          { id: 'f-lun-calentamiento', phase: 'warmup', title: 'Calentamiento articular de tren superior', duration: '6–8 min', category: 'Calentamiento', description: 'Movilidad dinámica de hombros, escápulas, muñecas y 2 series suaves de activación antes de iniciar.', videoUrl: null },
+          { id: 'f-lun-dom-pronas', phase: 'main', title: 'Dominadas pronas en barra', duration: '4 series × 4–5 reps', category: 'Espalda y Fuerza', description: 'Técnica limpia, bajada controlada en 2–3 segundos. Descansa 90 segundos entre series.', videoUrl: null },
+          { id: 'f-lun-lag-explosivas', phase: 'main', title: 'Lagartijas con aplauso o explosivas', duration: '3 series × 6–8 reps', category: 'Pecho Explosivo', description: 'Empuje máximo despegando las manos del suelo (o subida explosiva controlada). Descansa 90 segundos.', videoUrl: null },
+          { id: 'f-lun-lag-diamante', phase: 'main', title: 'Lagartijas diamante', duration: '3 series × 10–12 reps', category: 'Tríceps y Pecho Interno', description: 'Manos juntas formando un diamante bajo el pecho, codos pegados al torso. Descansa 60 segundos.', videoUrl: null },
+          { id: 'f-lun-dom-supinas', phase: 'main', title: 'Dominadas supinas (palmas hacia ti)', duration: '3 series × 4–5 reps', category: 'Bíceps y Espalda', description: 'Enfoque directo en bíceps con recorrido completo y bajada controlada. Descansa 90 segundos.', videoUrl: null },
           {
-            id: 'f-lun-core', title: 'Core de fuerza (3 rondas)', duration: '3 rondas • 45s desc', category: 'Abdomen',
+            id: 'f-lun-core', phase: 'main', title: 'Core de fuerza (3 rondas)', duration: '3 rondas • 45s desc', category: 'Abdomen',
             description: 'Realiza los 3 ejercicios seguidos y descansa 45 segundos al terminar cada ronda:',
             subitems: [
               'Elevaciones de rodillas o piernas colgado en barra (o acostado): 12 reps lentas.',
@@ -825,18 +873,19 @@
               'Russian twists (giros rusos) o escaladoras lentas: 20 reps totales.'
             ],
             videoUrl: null
-          }
+          },
+          { id: 'f-lun-movilidad', phase: 'mobility', title: 'Movilidad final (NicFut)', duration: '8–10 min', category: 'Movilidad', description: 'Rutina guiada de movilidad al cierre para soltar espalda, cadera y tren inferior.', videoUrl: 'https://www.youtube.com/watch?v=6E21CZNEkWw', videoLabel: 'Ver rutina de Movilidad' }
         ]
       },
       {
-        id: 'martes', short: 'Mar', name: 'Martes', tag: 'Carga alta', intensityLabel: 'Pliometría + Fuerza de Pierna', duration: '~55 min', level: 7.5, isTrainingDay: true,
+        id: 'martes', short: 'Mar', name: 'Martes', tag: 'Carga alta', intensityLabel: 'Pliometría + Fuerza de Pierna', duration: '~65 min', level: 7.5, isTrainingDay: true,
         badgeClass: 'bg-orange-500/10 text-orange-400 border-orange-500/25', dotColor: '#f97316',
         objective: 'Día clave para potenciar explosividad, velocidad de arranque y fuerza en el tren inferior.',
         tip: 'Prioriza caer suave sobre la punta del pie (metatarso) y usa tenis para correr si entrenas sobre cemento.',
         exercises: () => [
-          { id: 'f-mar-calentamiento', title: 'Calentamiento articular y dinámico', duration: '15 min', category: 'Preparación obligatoria', description: 'Movilidad de tobillo y cadera, trote suave y 3 aceleraciones cortas para preparar tendones antes de saltar.', videoUrl: null },
+          { id: 'f-mar-calentamiento', phase: 'warmup', title: 'Calentamiento articular y dinámico obligatorio', duration: '15 min', category: 'Calentamiento', description: 'Movilidad dinámica de tobillo y cadera, trote suave y 3 aceleraciones cortas para preparar tendones antes de saltar.', videoUrl: null },
           {
-            id: 'f-mar-plio', title: 'Pliometría completa (3 vueltas)', duration: '15–20 min', category: 'Pliometría',
+            id: 'f-mar-plio', phase: 'main', title: 'Pliometría completa (3 vueltas)', duration: '15–20 min', category: 'Pliometría',
             description: '3 vueltas completas (10–30s entre ejercicios, 2 min entre vueltas). Usa el preset 30/20 del cronómetro:',
             subitems: [
               'Salto de conejo (30s).',
@@ -849,7 +898,7 @@
             videoUrl: 'https://www.youtube.com/watch?v=eTn_hgP85k4', videoLabel: 'Ver 6 Ejercicios de Pliometría'
           },
           {
-            id: 'f-mar-pierna', title: 'Fuerza de pierna (3 series)', duration: '20 min • 90s desc', category: 'Fuerza Tren Inferior',
+            id: 'f-mar-pierna', phase: 'main', title: 'Fuerza de pierna (3 series)', duration: '20 min • 90s desc', category: 'Fuerza Tren Inferior',
             description: '3 series de cada ejercicio con 90 segundos de descanso:',
             subitems: [
               'Sentadilla búlgara (pie trasero en silla o banco): 10 reps por pierna.',
@@ -857,17 +906,19 @@
               'Elevación de talones a una pierna (gemelos): 15 reps por pierna.'
             ],
             videoUrl: null
-          }
+          },
+          { id: 'f-mar-movilidad', phase: 'mobility', title: 'Movilidad final de tren inferior (NicFut)', duration: '10 min', category: 'Movilidad', description: 'Rutina guiada al cierre para descargar cadera, isquiotibiales y tobillos tras los saltos.', videoUrl: 'https://www.youtube.com/watch?v=6E21CZNEkWw', videoLabel: 'Ver rutina de Movilidad' }
         ]
       },
       {
-        id: 'miercoles', short: 'Mié', name: 'Miércoles', tag: 'Carga alta / Pico', intensityLabel: 'Agilidad + Circuito Full Body', duration: '~50 min', level: 8, isTrainingDay: true,
+        id: 'miercoles', short: 'Mié', name: 'Miércoles', tag: 'Carga alta / Pico', intensityLabel: 'Agilidad + Circuito Full Body', duration: '~65 min', level: 8, isTrainingDay: true,
         badgeClass: 'bg-rose-500/10 text-rose-400 border-rose-500/25', dotColor: '#f43f5e',
         objective: 'Combinar máxima rapidez de pies con acondicionamiento metabólico para favorecer la definición.',
         tip: 'En la escalera de agilidad, descansa 30–40s entre pasadas para que cada repetición sea al 100% de velocidad.',
         exercises: () => [
+          { id: 'f-mie-calentamiento', phase: 'warmup', title: 'Calentamiento dinámico', duration: '8 min', category: 'Calentamiento', description: 'Trote suave, desplazamientos laterales, balanceos de pierna y activación de tobillos.', videoUrl: null },
           {
-            id: 'f-mie-agilidad-a', title: 'Escalera de agilidad — Bloque A (Ejercicios 1 al 5)', duration: '12–15 min', category: 'Coordinación y Agilidad',
+            id: 'f-mie-agilidad-a', phase: 'main', title: 'Escalera de agilidad — Bloque A (Ejercicios 1 al 5)', duration: '12–15 min', category: 'Coordinación y Agilidad',
             description: '2 pasadas por ejercicio (iniciando con derecha e izquierda), 30–40s de pausa entre pasadas:',
             subitems: [
               '1) Dos apoyos por cuadro + pique de 5–6 m.',
@@ -879,7 +930,7 @@
             videoUrl: 'https://www.youtube.com/watch?v=MnaT7q2zw-Q', videoLabel: 'Ver 10 Ejercicios de Escalera'
           },
           {
-            id: 'f-mie-circuito', title: 'Circuito de fuerza y resistencia muscular', duration: '3–4 vueltas', category: 'Full Body / Definición',
+            id: 'f-mie-circuito', phase: 'main', title: 'Circuito de fuerza y resistencia muscular', duration: '3–4 vueltas', category: 'Full Body / Definición',
             description: '30s de descanso entre ejercicios y 2 minutos al finalizar cada vuelta:',
             subitems: [
               'Lagartijas estándar a ritmo controlado: 15–18 reps.',
@@ -889,17 +940,19 @@
               'Plancha tocando hombros (shoulder taps): 20 toques totales sin mover cadera.'
             ],
             videoUrl: null
-          }
+          },
+          { id: 'f-mie-movilidad', phase: 'mobility', title: 'Movilidad final (NicFut)', duration: '10 min', category: 'Movilidad', description: 'Rutina completa guiada al terminar para descargar piernas y espalda.', videoUrl: 'https://www.youtube.com/watch?v=6E21CZNEkWw', videoLabel: 'Ver rutina de Movilidad' }
         ]
       },
       {
-        id: 'jueves', short: 'Jue', name: 'Jueves', tag: 'Ajuste', intensityLabel: 'Agilidad técnica + Brazos y Abdomen', duration: '~45 min', level: 6, isTrainingDay: true,
+        id: 'jueves', short: 'Jue', name: 'Jueves', tag: 'Ajuste', intensityLabel: 'Agilidad técnica + Brazos y Abdomen', duration: '~60 min', level: 6, isTrainingDay: true,
         badgeClass: 'bg-amber-500/10 text-amber-400 border-amber-500/25', dotColor: '#f59e0b',
         objective: 'Bajar el impacto en piernas y enfocarse en precisión de pies, brazos, hombros y zona media.',
         tip: 'Cuida el braceo a 90° en la escalera y mantén la espalda baja pegada al piso en el hollow body.',
         exercises: () => [
+          { id: 'f-jue-calentamiento', phase: 'warmup', title: 'Calentamiento dinámico', duration: '6–8 min', category: 'Calentamiento', description: 'Activación articular de tobillos, cadera, hombros y trote ligero.', videoUrl: null },
           {
-            id: 'f-jue-agilidad-b', title: 'Escalera de agilidad — Bloque B (Ejercicios 6 al 10)', duration: '12–15 min', category: 'Coordinación y Ritmo',
+            id: 'f-jue-agilidad-b', phase: 'main', title: 'Escalera de agilidad — Bloque B (Ejercicios 6 al 10)', duration: '12–15 min', category: 'Coordinación y Ritmo',
             description: '2 pasadas por ejercicio cuidando el braceo a 90° y el equilibrio:',
             subitems: [
               '6) Saltos de conejo en metatarso.',
@@ -911,7 +964,7 @@
             videoUrl: 'https://www.youtube.com/watch?v=MnaT7q2zw-Q', videoLabel: 'Ver 10 Ejercicios de Escalera'
           },
           {
-            id: 'f-jue-brazos', title: 'Brazos y hombros (3 series)', duration: '15 min • 60s desc', category: 'Tren Superior',
+            id: 'f-jue-brazos', phase: 'main', title: 'Brazos y hombros (3 series)', duration: '15 min • 60s desc', category: 'Tren Superior',
             description: '3 series de cada ejercicio con 60 segundos de descanso:',
             subitems: [
               'Lagartijas en pica (pike push-ups para hombros): 8–10 reps.',
@@ -921,7 +974,7 @@
             videoUrl: null
           },
           {
-            id: 'f-jue-abdomen', title: 'Bloque de definición de abdomen (3 rondas)', duration: '10–12 min • 40s desc', category: 'Core y Definición',
+            id: 'f-jue-abdomen', phase: 'main', title: 'Bloque de definición de abdomen (3 rondas)', duration: '10–12 min • 40s desc', category: 'Core y Definición',
             description: 'Realiza los 3 ejercicios seguidos y descansa 40 segundos entre rondas:',
             subitems: [
               'Hollow body hold (cuerpo hueco, espalda baja pegada al piso): 30s.',
@@ -929,17 +982,20 @@
               'Dead bug (bicho muerto) controlado: 16 reps totales.'
             ],
             videoUrl: null
-          }
+          },
+          { id: 'f-jue-movilidad', phase: 'mobility', title: 'Movilidad final (NicFut)', duration: '10 min', category: 'Movilidad', description: 'Rutina guiada de 12 ejercicios al cierre de la sesión.', videoUrl: 'https://www.youtube.com/watch?v=6E21CZNEkWw', videoLabel: 'Ver rutina de Movilidad' }
         ]
       },
       {
-        id: 'viernes', short: 'Vie', name: 'Viernes', tag: 'Activación', intensityLabel: 'Corta y explosiva', duration: '~15 min', level: 7, isTrainingDay: true,
+        id: 'viernes', short: 'Vie', name: 'Viernes', tag: 'Activación', intensityLabel: 'Corta y explosiva', duration: '~25 min', level: 7, isTrainingDay: true,
         badgeClass: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25', dotColor: '#22c55e',
         objective: 'Despertar el sistema nervioso y mantener el tono muscular sin fatigar antes del sábado.',
         tip: 'Sesión corta y ligera. Termina sintiéndote ágil, explosivo y con piernas frescas.',
         exercises: () => [
-          { id: 'f-vie-agilidad', title: 'Agilidad ligera en escalera', duration: '8 min', category: 'Activación Neuromuscular', description: 'Elige 2 ejercicios sencillos de escalera (ej. 1 y 5), solo 2 pasadas rápidas cada uno con recuperación completa.', videoUrl: 'https://www.youtube.com/watch?v=MnaT7q2zw-Q', videoLabel: 'Ver Escalera de Agilidad' },
-          { id: 'f-vie-core', title: 'Activación de core y empuje', duration: '7 min', category: 'Tono Muscular', description: '2 series suaves de 10 lagartijas controladas + 30 segundos de plancha abdominal.', videoUrl: null }
+          { id: 'f-vie-calentamiento', phase: 'warmup', title: 'Calentamiento articular rápido', duration: '5 min', category: 'Calentamiento', description: 'Balanceos de pierna, apertura de cadera, tobillos y hombros.', videoUrl: null },
+          { id: 'f-vie-agilidad', phase: 'main', title: 'Agilidad ligera en escalera', duration: '8 min', category: 'Activación Neuromuscular', description: 'Elige 2 ejercicios sencillos de escalera (ej. 1 y 5), solo 2 pasadas rápidas cada uno con recuperación completa.', videoUrl: 'https://www.youtube.com/watch?v=MnaT7q2zw-Q', videoLabel: 'Ver Escalera de Agilidad' },
+          { id: 'f-vie-core', phase: 'main', title: 'Activación de core y empuje', duration: '7 min', category: 'Tono Muscular', description: '2 series suaves de 10 lagartijas controladas + 30 segundos de plancha abdominal.', videoUrl: null },
+          { id: 'f-vie-movilidad', phase: 'mobility', title: 'Movilidad final suave (NicFut)', duration: '5–8 min', category: 'Movilidad', description: 'Movilidad suave de cierre sin fatigar antes del partido.', videoUrl: 'https://www.youtube.com/watch?v=6E21CZNEkWw', videoLabel: 'Ver rutina de Movilidad' }
         ]
       },
       {
@@ -948,7 +1004,7 @@
         objective: 'Día de competencia. Llegar explosivo, fuerte en los duelos y totalmente fresco.',
         tip: 'Toda la fuerza, agilidad y pliometría de la semana se transfieren hoy a la cancha.',
         exercises: () => [
-          { id: 'f-sab-partido', title: 'Activación pre-partido y Competencia', duration: 'Partido', category: 'Rendimiento Pico', description: 'Movilidad dinámica, 3 aceleraciones progresivas y enfoque total en el partido.', videoUrl: null }
+          { id: 'f-sab-partido', phase: 'main', title: 'Activación pre-partido y Competencia', duration: 'Partido', category: 'Rendimiento Pico', description: 'Movilidad dinámica, 3 aceleraciones progresivas y enfoque total en el partido.', videoUrl: null }
         ]
       },
       {
@@ -957,7 +1013,7 @@
         objective: 'Recuperación muscular y del sistema nervioso para progresar la siguiente semana.',
         tip: 'Dormir 7–8 horas, hidratarte bien y consumir buena proteína es cuando realmente se construye el músculo.',
         exercises: () => [
-          { id: 'f-dom-descanso', title: 'Descanso total y recuperación', duration: 'Todo el día', category: 'Recuperación', description: 'Sueño reparador, buena alimentación y estiramientos suaves opcionales.', videoUrl: null }
+          { id: 'f-dom-descanso', phase: 'mobility', title: 'Descanso total y recuperación', duration: 'Todo el día', category: 'Recuperación', description: 'Sueño reparador, buena alimentación y estiramientos suaves opcionales.', videoUrl: null }
         ]
       }
     ];
@@ -978,9 +1034,9 @@
 
     const RULES_DATA = [
       { num: '01', title: 'No dupliques la carga si entrenas con equipo', body: 'Si ya tienes entrenamiento físico pesado con tu club el martes o miércoles, no hagas la sesión completa de resistencia ese mismo día. Recorta la rutina a solo los suicidios anaeróbicos o muévela a una semana sin carga física intensa.' },
-      { num: '02', title: 'Calidad sobre cantidad en Tiro y Regate', body: 'Si notas que tus disparos pierden fuerza o precisión, o empiezas a tropezar con el balón por cansancio, haz una pausa de 1 a 2 minutos extra o corta la serie. En el fútbol vale más un golpeo limpio que diez patadas cansadas.' },
+      { num: '02', title: 'Calentamiento al inicio y Movilidad al cierre', body: 'Empieza siempre con calentamiento dinámico para elevar temperatura y preparar articulaciones. Deja la rutina de movilidad (NicFut) para el final de la sesión: así recuperas rango articular sin restar explosividad antes de entrenar.' },
       { num: '03', title: 'Alterna Semana A y Semana B continuamente', body: 'Cambiar de estímulos cada semana (visión con tenis vs. números, bicicletas vs. circuito técnico, bloque de tiro A vs. B) evita el estancamiento, mantiene alta tu motivación y entrena los 9 aspectos sin caer en la monotonía.' },
-      { num: '04', title: 'Respeta el pico del sábado y el descanso', body: 'El viernes es únicamente de activación neuromuscular (máximo 15–25 min) para llegar con chispa, nunca cansado. El domingo prioriza 7–8 horas de sueño, buena hidratación y descanso mental para reiniciar fuerte el lunes.' },
+      { num: '04', title: 'Calidad sobre cantidad y respeto al pico del sábado', body: 'Si en tiro o regate notas que el cansancio arruina la técnica, descansa 1–2 minutos extra. El viernes es solo activación neuromuscular sin fatiga para llegar al 100% el sábado, y el domingo prioriza 7–8 h de sueño.' },
       { num: '05', title: 'Progresión semanal en Fuerza (+1 rep o bajada 3s)', body: 'Cuando logres completar todas las series de dominadas o lagartijas con buena técnica y sin llegar al fallo, sube 1 repetición a la semana o realiza la fase de bajada más lenta (3 segundos). Así se construye fuerza y músculo real.' },
       { num: '06', title: 'Abdomen fuerte > miles de repeticiones', body: 'En lugar de hacer cientos de abdominales rápidos que cargan el cuello, prioriza planchas, elevaciones colgado, hollow body y dead bug. Generan mucha más tensión real, protegen tu espalda y te dan estabilidad en los choques.' },
       { num: '07', title: 'Pliometría máx. 1 vez/semana, calzado adecuado y nutrición', body: 'Por su alto impacto articular, haz la pliometría máximo 1 vez por semana tras 15 min de calentamiento y usando tenis para correr si entrenas sobre cemento (cayendo siempre sobre el metatarso). Combina el entrenamiento con suficiente proteína, hidratación y 7–8 h de sueño para que la definición se note físicamente.' }
@@ -1297,6 +1353,12 @@
       const exercises = day.exercises(state.week);
       const completed = isDayCompleted(day);
 
+      const PHASE_META = {
+        warmup: { label: 'CALENTAMIENTO • INICIO', cls: 'bg-sky-500/10 text-sky-400 border-sky-500/25' },
+        main: { label: 'BLOQUE PRINCIPAL', cls: isFuerza ? 'bg-blue-500/10 text-blue-400 border-blue-500/25' : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25' },
+        mobility: { label: 'MOVILIDAD • CIERRE', cls: 'bg-amber-500/10 text-amber-400 border-amber-500/25' }
+      };
+
       document.getElementById('dayDetailContainer').innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 hairline-b">
           <div class="space-y-1.5">
@@ -1322,6 +1384,7 @@
         <div class="space-y-3" style="--chk-color: ${accentHex}">
           ${exercises.map((ex, idx) => {
             const isChecked = !!state.checked[ex.id];
+            const phase = PHASE_META[ex.phase || 'main'];
             return `
               <div class="rounded-lg border p-4 transition-colors ${isChecked ? 'bg-[#16161a]/60 border-[#27272a]' : 'bg-[#16161a] border-[#27272a] hover:border-[#3f3f46]'}">
                 <div class="flex items-start gap-3.5">
@@ -1333,11 +1396,12 @@
                   </label>
                   <div class="flex-1 min-w-0 space-y-1.5">
                     <div class="flex flex-wrap items-center gap-2">
-                      <span class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color:${accentHex}">${String(idx + 1).padStart(2, '0')} • ${ex.category}</span>
-                      <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#09090b] hairline text-[#a1a1aa]">${ex.duration}</span>
+                      <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${phase.cls}">${phase.label}</span>
+                      <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#a1a1aa]">${String(idx + 1).padStart(2, '0')} • ${ex.category}</span>
+                      ${ex.duration ? `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#09090b] hairline text-[#a1a1aa]">${ex.duration}</span>` : ''}
                     </div>
                     <h3 class="text-base font-bold ${isChecked ? 'line-through text-[#71717a]' : 'text-[#f4f4f5]'}">${ex.title}</h3>
-                    <p class="text-sm text-[#a1a1aa] leading-relaxed">${ex.description}</p>
+                    ${ex.description ? `<p class="text-sm text-[#a1a1aa] leading-relaxed">${ex.description}</p>` : ''}
                     ${ex.subitems ? `
                       <ul class="pt-1 space-y-1">
                         ${ex.subitems.map((item) => `
@@ -2023,11 +2087,11 @@
     });
   </script>
   <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js');
-    });
-  }
-</script>
+    if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
